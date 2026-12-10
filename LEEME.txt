@@ -1,0 +1,136 @@
+BRÚJULA 2027 · VERSIÓN PARA TU TELÉFONO ANDROID
+===============================================
+
+Esta carpeta es la Brújula como aplicación propia. Funciona sin Claude y sin
+conexión, y guarda todo en tu teléfono. No depende de tu suscripción.
+
+QUÉ HAY EN LA CARPETA
+- index.html .............. la aplicación
+- manifest.json, sw.js .... lo que permite instalarla y usarla sin internet
+- icon-*.png .............. el ícono que verás en el teléfono
+- respaldo-inicial.json ... las 10 oportunidades que ya están en tu tablero
+- LEEME.txt ............... estas instrucciones (no hace falta subirlo)
+
+La app solo necesita una dirección https donde vivan estos archivos. Hay dos
+caminos: GitHub Pages para probarla hoy, y luego innovacionlast.com/brujula
+cuando la página de LAST esté lista.
+
+OPCIÓN A. PUBLICARLA HOY EN GITHUB PAGES (gratis, desde el computador)
+1. Descomprime "Brújula 2027 app Android.zip" en el computador.
+2. Entra a github.com e inicia sesión (o crea una cuenta gratis).
+3. Arriba a la derecha toca "+" y luego "New repository".
+   - Repository name:  brujula
+   - Marca "Public" (GitHub Pages gratis solo funciona con repositorios
+     públicos; la app no aparece en Google porque lleva la etiqueta noindex,
+     pero cualquiera que tenga el enlace podría abrirla. Tus registros NO
+     quedan ahí: se guardan solo en tu teléfono).
+   - Toca "Create repository".
+4. En la página del repositorio toca el enlace "uploading an existing file".
+5. Arrastra a la ventana los 8 archivos de la carpeta (no la carpeta, los
+   archivos): index.html, manifest.json, sw.js, los 3 íconos .png y
+   respaldo-inicial.json. Abajo toca "Commit changes".
+6. Ve a "Settings" > "Pages". En "Branch" elige "main" y la carpeta "/ (root)".
+   Toca "Save".
+7. Espera uno o dos minutos y recarga esa página: arriba aparece
+   "Your site is live at https://TU-USUARIO.github.io/brujula/".
+   Abre esa dirección: si ves la Brújula, quedó lista.
+
+Para actualizarla después: en el repositorio toca "Add file" > "Upload
+files", arrastra los archivos nuevos (reemplazan a los viejos) y "Commit
+changes". El teléfono toma la versión nueva la próxima vez que abras la app
+con internet.
+
+OPCIÓN B. PARA TU COMPAÑERO: PUBLICARLA EN innovacionlast.com/brujula
+Envíale este archivo zip con estas instrucciones:
+1. En el hosting de innovacionlast.com (administrador de archivos o FTP),
+   crear una carpeta llamada  brujula  en la raíz del sitio, junto al
+   index.html principal.
+2. Subir dentro de "brujula" todos los archivos del zip, tal como vienen.
+   No hay que configurar nada más: la app usa rutas relativas y no necesita
+   base de datos, PHP ni servidor especial. Solo debe servirse por https.
+3. Comprobar que https://innovacionlast.com/brujula/ abre la Brújula.
+4. Si el sitio se construye con un generador o constructor (WordPress,
+   Next.js, Hostinger, etc.), la carpeta "brujula" debe quedar publicada
+   como archivos estáticos, sin que el constructor la reescriba.
+Cuando el dominio esté listo, pasa tus datos de la versión de GitHub a la
+nueva con el respaldo (ver "Pasar tus datos" abajo): cada dirección guarda
+sus propios datos en el teléfono.
+
+INSTALARLA EN TU ANDROID
+1. En el teléfono, abre Chrome y entra a la dirección de la Opción A o B.
+2. Toca el menú de los tres puntos (arriba a la derecha).
+3. Elige "Instalar aplicación" o "Agregar a la pantalla principal".
+4. Aparece el ícono pizarra con rombos dorados. Desde ahí se abre como una
+   app, a pantalla completa, y funciona aunque no tengas señal.
+
+PASAR TUS DATOS AL TELÉFONO
+1. Abre la Brújula en claude.ai (antes del 12 de diciembre) o en la versión
+   anterior de la app.
+2. Abajo, en "Respaldo de tus datos", toca "Descargar respaldo".
+3. Pasa ese archivo .json al teléfono (WhatsApp a ti mismo, correo o cable).
+4. En la app del teléfono, abajo, toca "Cargar respaldo" y elige el archivo.
+Si todavía no has registrado nada, carga respaldo-inicial.json.
+
+CÓMO NO PERDER NADA
+- Todo lo que hagas en la app se guarda al instante en el teléfono.
+- Cada domingo, al cerrar la semana, toca "Descargar respaldo" y guárdalo en
+  Google Drive. Si cambias de teléfono o borras los datos de Chrome, cargas
+  el último respaldo y sigues donde ibas.
+- Usa una sola versión como principal (la del teléfono o la de claude.ai).
+  No se sincronizan entre sí: para pasar datos de una a otra usa el respaldo.
+
+EL TALLER IA EN LA APP DEL TELÉFONO
+Sin Claude conectado, el botón dice "Copiar instrucción para pegar en Claude".
+Escribe tu caso, tócalo y pega el texto en un chat (también funciona en el
+plan gratuito). La instrucción ya lleva tu perfil y tus reglas.
+
+RADAR EN VIVO (nuevo, diciembre de 2026)
+La app instalada se conecta sola a internet y busca oportunidades por ti.
+- Cada vez que la abres con internet (máximo una vez cada 12 horas) consulta
+  tres fuentes: SECOP II (contratos del Estado, en datos abiertos), el portal
+  de convocatorias de APC Colombia y elempleo.com. No necesita Claude, ni
+  cuenta, ni pago: sigue funcionando aunque se acabe la suscripción.
+- Cada búsqueda usa unos 3 MB de datos. Si activas el ahorro de datos de
+  Chrome, la app no busca sola; usa el botón "Buscar ahora" cuando quieras.
+- En Oportunidades > Radar en vivo tienes cuatro vistas:
+  1. "Contratos públicos": procesos de SECOP II que reciben ofertas ahora, de
+     turismo, cultura, patrimonio y formación, con el Putumayo y el sur
+     primero.
+  2. "Cooperación APC": convocatorias vigentes de cooperación internacional
+     (subvenciones, premios y becas). Primero salen las que más encajan con
+     turismo, territorio y comunidades. Si una es solo para organizaciones,
+     te lo dice para que la presentes con una aliada (JAC, asociación).
+  3. "Empleos": ofertas de elempleo.com de tu tema (turismo por defecto) y de
+     Mocoa y Pasto que encajan con tu perfil, con el enlace a cada oferta.
+     Abajo están Computrabajo, LinkedIn, Empleos de Google, ReliefWeb y otras:
+     esas páginas no dejan que la app lea sus ofertas, así que cada enlace
+     abre tu navegador con la búsqueda ya hecha para que revises allí.
+  4. "Quién contrata": entidades del sur que contrataron temas de turismo o
+     cultura en los últimos 4 meses. "Preparar mensaje" te lleva al Taller.
+- Cada resultado trae "Al tablero" (lo agrega en "Detectada" con fecha,
+  enlace y notas) y "Descartar" (no vuelve a aparecer).
+- Los números junto a cada vista son las novedades sin revisar; Hoy también
+  te avisa.
+- En "Temas extra" puedes agregar palabras propias (por ejemplo: guion,
+  diplomado, avistamiento).
+- SECOP II en datos abiertos llega con algunos días de retraso: confirma
+  siempre fechas y requisitos en la fuente antes de presentarte.
+
+ACTUALIZACIONES
+La app se actualiza sola: cuando subas una versión nueva de la carpeta a
+innovacionlast.com/brujula, el teléfono la toma la próxima vez que la abras
+con internet. Tus datos no se borran.
+
+NOVEDADES (diciembre de 2026)
+- Hoy tiene botones rápidos: "+ Ingreso", "+ Oportunidad" y "+ Nota de voz".
+  Las notas quedan en Hoy y las conviertes en oportunidad o compromiso.
+- En el celular, las secciones están en una barra abajo; "Más" abre Ruta,
+  Calendario y Portafolio.
+- Ingresos: registra costos, mira lo que te queda y elige si la meta se mide
+  con lo cobrado o con la ganancia. Toca ✎ para corregir un ingreso.
+- Al borrar algo aparece "Deshacer" durante 10 segundos.
+- Taller IA: guarda las últimas 20 respuestas, las envía a una oportunidad y
+  trae el "Radar manual" para buscar convocatorias con un chat de Claude.
+- Calendario: agrega tus fechas y cambia o crea hitos.
+- Portafolio: guarda el precio "desde" de cada servicio; el Taller lo usa.
+- Al cerrar la semana, la app te recuerda descargar el respaldo.

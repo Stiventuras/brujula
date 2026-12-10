@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Brújula 2027</title>
+<meta name="claude:search" content="Centro de mando personal para planear un año de trabajo independiente en consultoría turística. Tiene captura rápida de ingresos y notas de voz, un tablero de oportunidades por etapas con un radar que busca procesos abiertos en datos públicos de contratación, ingresos frente a una meta, compromisos semanales, ruta de aprendizaje, calendario y un taller con asistente de IA. Se parece a un planificador anual, un CRM ligero y un tablero kanban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo diaria, directa y cálida, como un cuaderno de campo.
+   IDEA: un chumbe, la faja tejida: el año se teje semana a semana.
+   PICTURE: la franja de 52 semanas; cada semana cerrada llena su rombo.
+   COLOUR and TYPE: LAST suavizado para no cansar la vista: pizarra y marfil, miel de acento, lavanda de apoyo; Plus Jakarta Sans.
+   LAYOUT: cabecera roja con secciones; cada vista abre en uso; tarjetas que se apilan en el celular. */
+:root{color-scheme:light dark;--bg:light-dark(#F6F3EC,#141B2D);--panel:light-dark(#FFFDF8,#1C2438);--ink:light-dark(#1E2436,#E6E4DD);--soft:light-dark(#5A6078,#A7ADBE);--line:light-dark(#E4DED2,#2C3550);--red:light-dark(#8A6416,#E3B94F);--hdr:light-dark(#1E2436,#0F1524);--redbg:light-dark(#F7ECD2,#3A3220);--ind:light-dark(#3F466A,#AEB6DA);--indbg:light-dark(#E9EBF5,#26304A);--lav:light-dark(#8F98C4,#AEB6DA);--maiz:light-dark(#D9A93A,#E3B94F);--pri:light-dark(#D9A93A,#E3B94F);--teal:light-dark(#0b6f80,#7fd3e0);--coral:light-dark(#b4532a,#f4a582);--maizbg:light-dark(#F7ECD2,#3A3220);--ok:light-dark(#2f6f52,#7FB89A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+a{color:var(--ind)}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.muted{color:var(--soft);font-size:14px}.small{font-size:13px;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--red);flex:none;margin:0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--pri);color:#2A2000;border-color:transparent}.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--maiz);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--indbg);color:var(--ind);white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--hdr);color:#E6E4DD;border-bottom:3px solid var(--maiz)}
+.top .wrap{display:flex;flex-direction:column;gap:14px;padding-top:22px}
+.brand{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.brand h1{font-size:clamp(32px,4.5vw,48px)}
+.brand p{opacity:.85;font-size:15px}
+.count{font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:10px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:#E6E4DD;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px;border-radius:10px 10px 0 0;opacity:.8}
+.nav a.on{background:var(--bg);color:light-dark(var(--ink),#E3B94F);opacity:1}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <div><h1>Brújula 2027</h1><p>LAST Consultoría e Innovación · Sibundoy, Putumayo</p></div>
+    <div class="count" id="countdown"></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#hoy">Hoy</a><a href="#oportunidades">Oportunidades</a><a href="#ingresos">Ingresos</a><a href="#ruta">Ruta de aprendizaje</a><a href="#calendario">Calendario</a><a href="#portafolio">Portafolio</a><a href="#taller">Taller IA</a>
+  </nav>
+</div></header>
+<style>
+.bnav{display:none}
+@media(max-width:700px){
+.nav{display:none}
+.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--hdr);border-top:2px solid var(--maiz);padding:4px 2px}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#E6E4DD;text-decoration:none;font:600 11px "Plus Jakarta Sans",system-ui,sans-serif;background:none;border:0;min-height:52px;cursor:pointer;opacity:.72}
+.bnav .on{opacity:1;color:#E3B94F}
+body{padding-bottom:72px}
+.toast{bottom:84px!important}#micLive{bottom:80px!important}
+.more{position:fixed;right:8px;bottom:76px;z-index:41;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;display:grid;min-width:210px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.more a{padding:13px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:10px}
+}
+</style>
+<nav class="bnav" id="bnav" aria-label="Secciones">
+<a href="#hoy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Hoy</span></a>
+<a href="#oportunidades"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg><span>Tablero</span></a>
+<a href="#ingresos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg><span>Ingresos</span></a>
+<a href="#taller"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Taller IA</span></a>
+<button type="button" id="bMore" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Más</span></button>
+</nav>
+<div class="more" id="more" hidden><a href="#ruta">Ruta de aprendizaje</a><a href="#calendario">Calendario</a><a href="#portafolio">Portafolio</a></div>
+
+<main class="wrap" style="padding-block:24px 48px">
+
+<style>
+.v{display:none}.v.on{display:block}
+.hoy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:900px){.hoy,.tri{grid-template-columns:minmax(0,1fr)}}
+.tj{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+.tjrow{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.tjrow b{font:700 13px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--soft)}
+.cell{aspect-ratio:1;border-radius:5px;background:var(--line);position:relative;border:0;padding:0;cursor:pointer;opacity:.9}
+.cell::before{content:"";position:absolute;inset:24%;transform:rotate(45deg);border:2px solid transparent;border-radius:2px}
+.cell.part{background:var(--maizbg)}.cell.part::before{border-color:var(--maiz)}
+.cell.done{background:var(--maiz)}.cell.done::before{background:var(--hdr)}
+.tjrow:nth-child(odd) .cell.done{background:var(--lav)}
+.cell.cur{outline:3px solid var(--ink);outline-offset:1px}
+.cell.sel{box-shadow:inset 0 0 0 3px var(--maiz)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.comp{display:flex;gap:10px;align-items:center;min-height:48px}
+.comp input[type=text]{border-color:transparent;background:var(--bg)}
+.comp.h input[type=text]{text-decoration:line-through;color:var(--soft)}
+.sug{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sug button{text-align:left;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 12px;font:14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
+.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--red);border-radius:99px}
+.big{font:700 clamp(30px,4vw,40px)/1 "Plus Jakarta Sans",system-ui,sans-serif}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.d{font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--red);white-space:nowrap}
+.alert{background:var(--maizbg);border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:16px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.quick .btn{flex:1 1 auto}
+@media(max-width:900px){#week{order:-1}}
+@media(max-width:600px){.tj{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.tjrow{align-items:start}}
+.nlist{list-style:none;margin:8px 0 0;padding:0}
+.nlist li{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.nlist li:first-child{border-top:0}
+.nlist p{white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere}
+.mini{min-height:40px;padding:0 12px;font-size:13px}
+.fmt{font-size:13px;color:var(--soft);font-weight:600;min-height:1.2em}
+</style>
+<section class="v" id="v-hoy">
+  <div class="quick"><button class="btn pri" data-q="ing">+ Ingreso</button><button class="btn" data-q="opp">+ Oportunidad</button><button class="btn" data-q="nota">+ Nota de voz</button></div>
+  <div class="alert" id="bkNudge" hidden></div>
+  <div class="alert" id="arranque" hidden></div>
+  <div class="alert" id="radarNew" hidden></div>
+  <div class="hoy">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>El tejido del año</h2><span class="muted" id="tjsum"></span></div>
+      <p class="muted" style="margin:6px 0 10px">Cada rombo es una semana. Se llena cuando cierras la semana con tu revisión. Toca uno para abrirlo.</p>
+      <div id="tejido"></div>
+      <div class="legend"><span><i style="background:var(--maiz)"></i>Semana cerrada</span><span><i style="background:var(--maizbg);border:2px solid var(--maiz)"></i>En curso</span><span><i style="background:var(--line);outline:2px solid var(--ink)"></i>Hoy</span></div>
+    </div>
+    <div class="card" id="week"></div>
+  </div>
+  <div class="tri">
+    <div class="card"><h3>Ingresos 2027</h3><div id="hoyIng" style="margin-top:12px"></div></div>
+    <div class="card"><h3>Próximas fechas</h3><ul class="list" id="hoyFechas" style="margin-top:8px"></ul></div>
+    <div class="card"><h3>Oportunidades que vencen</h3><ul class="list" id="hoyOpps" style="margin-top:8px"></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Notas rápidas</h3><span class="small" id="notasN"></span></div><ul class="nlist" id="notas"></ul></div>
+</section>
+
+<style>
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;scroll-snap-align:start;min-height:220px}
+.col h3{font-size:16px;display:flex;justify-content:space-between;margin-bottom:10px}
+.oc{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;color:var(--ink);font:inherit}
+.oc b{display:block;font-weight:600;line-height:1.3}
+.oc .row{margin-top:8px;gap:6px}
+.due{font-size:13px;font-weight:700;color:var(--soft)}.due.hot{color:var(--red)}
+.fit{font-size:13px;font-weight:700}
+.empty{color:var(--soft);font-size:14px;padding:8px 2px}
+.radar{margin-bottom:16px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.seg button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--indbg);color:var(--ind);border-color:var(--lav)}
+.seg button[data-n]:not([data-n=""])::after{content:attr(data-n);margin-inline-start:6px;background:var(--pri);color:#2A2000;border-radius:99px;padding:0 7px;font-size:12px}
+.rh4{font-size:16px;margin:18px 0 4px}.rc p{margin:6px 0}
+.rc{border-top:1px solid var(--line);padding:12px 0}.rc:first-child{border-top:0}
+.rt{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.rt b{font-weight:600;line-height:1.35}
+.rc .row{gap:8px;margin-top:8px;flex-wrap:wrap}.rm .num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.nv{background:var(--maizbg);color:var(--red)}
+.rc details{margin-top:6px}.rc summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.list.rp li,.list.rg li{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.list.rg li{grid-template-columns:minmax(0,1fr);gap:2px}@media(max-width:520px){.list.rp li{grid-template-columns:minmax(0,1fr)}.list.rp .btn{justify-self:start}}.list.rg a{min-height:32px;display:inline-flex;align-items:center}
+</style>
+<section class="v" id="v-oportunidades">
+  <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <div><h2>Embudo de oportunidades</h2><p class="muted">Todo lo que puede traerte trabajo: convocatorias, contratos, clientes. El radar en vivo busca contratos, convocatorias de cooperación y empleos por ti; lo que pases al tablero entra en "Detectada".</p></div>
+    <div class="row"><select id="fRuta" style="width:auto"><option value="">Todas las rutas</option></select><button class="btn" id="goRadar">Pegar resultados del radar</button><button class="btn pri" id="newOpp">Nueva oportunidad</button></div>
+  </div>
+  <div class="card radar" id="radar">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>Radar en vivo</h3><p class="small" id="rStat"></p></div><button class="btn pri" id="rGo">Buscar ahora</button></div>
+    <div class="seg" role="group" aria-label="Vista del radar"><button type="button" data-rv="abiertas">Contratos públicos</button><button type="button" data-rv="apc">Cooperación APC</button><button type="button" data-rv="empleos">Empleos</button><button type="button" data-rv="pistas">Quién contrata</button></div>
+    <div id="rBody"></div>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.bar .t{height:22px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}
+.bar .t span{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 6.5em}.bar .t{grid-column:1/-1;grid-row:2}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x{border:0;background:transparent;color:var(--soft);cursor:pointer;min-height:44px;min-width:44px;font-size:18px}
+</style>
+<section class="v" id="v-ingresos">
+  <h2 style="margin-bottom:4px">Ingresos y diversificación</h2>
+  <p class="muted" style="margin-bottom:16px">La meta es tuya: ponla en pesos y elige si la mides con lo que cobras o con lo que te queda. El tablero te avisa si demasiado depende de una sola fuente.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Meta 2027</h3>
+      <div class="fgrid" style="margin-top:12px" id="metaForm"></div>
+      <div id="ingResumen" style="margin-top:16px"></div>
+    </div>
+    <div class="card">
+      <h3>Por trimestre</h3>
+      <div id="ingTrim" style="margin-top:10px"></div>
+      <div id="divers" class="alert" style="margin:14px 0 0" hidden></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 id="ingTitle">Registrar un ingreso</h3>
+    <form id="ingForm" class="fgrid" style="margin-top:12px">
+      <label class="f">Fecha<input type="date" name="fecha" required></label>
+      <label class="f">Monto cobrado (COP)<input type="number" name="monto" min="0" step="1000" required inputmode="numeric" data-money></label>
+      <label class="f">Costos (COP, opcional)<input type="number" name="costo" min="0" step="1000" inputmode="numeric" data-money></label>
+      <label class="f">Ruta<select name="ruta" id="ingRuta"></select></label>
+      <label class="f">Cliente o fuente<input type="text" name="cliente"></label>
+      <label class="f">Nota<input type="text" name="nota"></label>
+      <div class="row"><button class="btn pri" type="submit" id="ingSubmit">Agregar</button><button class="btn" type="button" id="ingCancel" hidden>Cancelar</button></div>
+    </form>
+    <div class="scroll" style="margin-top:14px"><table class="stack" id="ingTabla"></table></div>
+  </div>
+</section>
+
+<style>
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.tracks{grid-template-columns:minmax(0,1fr)}}
+.mod{border-top:1px solid var(--line);padding:12px 0}
+.mod:first-of-type{border-top:0}
+.mod label.h{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+.mod label.h input{margin-top:2px}
+.mod.ok label.h span{color:var(--soft);text-decoration:line-through}
+.mod p{font-size:14px;margin:4px 0 0 32px}
+.mod details{margin:6px 0 0 32px;font-size:14px}
+.mod summary{cursor:pointer;color:var(--ind);font-weight:600;min-height:32px;display:flex;align-items:center}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0 6px;font-size:14px;font-weight:600}
+.prog .meter{flex:1}
+</style>
+<section class="v" id="v-ruta">
+  <h2>Ruta de aprendizaje</h2>
+  <p class="muted" style="margin:4px 0 16px">Cada módulo termina en algo real que puedes mostrar o vender. La apuesta principal es la formulación de proyectos; las otras dos rutas te dan ingresos que no dependen de la contratación pública.</p>
+  <div class="tracks" id="tracks"></div>
+</section>
+
+<style>
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.mon h3{display:flex;justify-content:space-between;align-items:center;gap:8px;text-transform:capitalize}
+.mon.now{border:2px solid var(--red)}
+.kd{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;font-size:14px;padding:6px 0}
+.kd .d{font-size:13px}
+.hito{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer}
+.hito input{margin-top:2px}.hito.ok span{color:var(--soft);text-decoration:line-through}
+</style>
+<section class="v" id="v-calendario">
+  <h2>Calendario 2027</h2>
+  <p class="muted" style="margin:4px 0 16px">El año dividido en cuatro temas. En color, las fechas que mueven la contratación y la temporada; debajo, los hitos del mes. Toca ✎ para cambiar un hito; si lo dejas vacío, desaparece.</p>
+  <form id="fForm" class="card fgrid" style="margin-bottom:16px"><label class="f">Fecha<input type="date" name="fecha" min="2026-12-01" max="2027-12-31" required></label><label class="f">Qué pasa ese día<input type="text" name="texto" required></label><button class="btn pri" type="submit">Agregar fecha</button></form>
+  <div class="months" id="months"></div>
+  <p class="small" style="margin-top:16px">Las fechas electorales y de Ley de Garantías vienen del calendario de la Registraduría y de Colombia Compra Eficiente. La del Banco de Instructores es estimada a partir de 2026. Verifica las fechas culturales con las autoridades del cabildo.</p>
+</section>
+
+<style>
+.serv{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.sv{display:flex;flex-direction:column;gap:10px}
+.sv dl{margin:0;font-size:14px}.sv dt{font-weight:700;color:var(--soft);font-size:13px;margin-top:6px}.sv dd{margin:2px 0 0}
+.sv .row{margin-top:auto}
+</style>
+<section class="v" id="v-portafolio">
+  <h2>Portafolio de servicios 2027</h2>
+  <p class="muted" style="margin:4px 0 16px">Seis servicios empaquetados para vender por separado. El precio de cada uno sale de tu Sistema de Ingeniería de Costos; aquí no se inventan cifras.</p>
+  <div class="serv" id="serv"></div>
+</section>
+
+<style>
+.tipos{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tipos button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.tipos button.on{background:var(--ind);color:var(--panel);border-color:transparent}
+.mic{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;margin-top:8px}
+.mic.on{background:var(--maiz);color:#2A2000;border-color:transparent}
+#micLive{position:fixed;left:12px;right:12px;bottom:16px;z-index:70;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;display:none;max-height:30vh;overflow:auto}
+.tg{white-space:normal;line-height:1.25;padding:10px 16px;text-align:center}
+.out{width:100%;resize:vertical;font:inherit;color:var(--ink);white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:160px;font-size:15px;line-height:1.6}
+</style>
+<section class="v" id="v-taller">
+  <div class="two">
+    <div class="card">
+      <h2>Taller IA</h2>
+      <p class="muted" style="margin-top:4px">Cuenta el caso en tus palabras. El asistente ya conoce tu perfil y tus reglas: no inventa cifras y marca lo que falte como PENDIENTE POR CONFIRMAR.</p>
+      <div class="tipos" id="tipos"></div>
+      <p class="small" id="tipoHint" style="margin-bottom:8px"></p>
+      <textarea id="tIn" rows="8"></textarea>
+      <div class="row" style="margin-top:12px"><button type="button" class="mic" data-mic="#tIn" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span></button><button class="btn pri tg" id="tGo">Generar</button><button class="btn" id="tStop" hidden>Detener</button><span class="small" id="tState"></span></div>
+      <p class="small micHint" hidden style="margin-top:8px">Para dictar, abre esta página en Chrome o usa el micrófono del teclado de tu celular.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3>Resultado</h3><div class="row"><button class="btn" id="tCopy">Copiar</button><button class="btn" id="tSave">Guardar</button></div></div>
+      <textarea class="out" id="tOut" rows="14" style="margin-top:12px" placeholder="Aquí aparece la respuesta. Si la generaste en un chat de Claude, pégala aquí para guardarla."></textarea>
+      <button class="btn pri" id="tImport" hidden style="margin-top:10px">Importar al tablero</button>
+      <div class="row" style="margin-top:10px"><select id="tOppSel" style="flex:1 1 200px;width:auto"></select><button class="btn" id="tToOpp">Guardar en la oportunidad</button></div>
+      <h3 style="margin-top:20px">Historial</h3><p class="small">Las últimas 20 respuestas guardadas.</p><ul class="nlist" id="tHist"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(12,9,18,.55);display:none;place-items:center;padding:14px;z-index:50}
+.ov.on{display:grid}
+.dlg{background:var(--panel);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px;padding:20px}
+.dlg form{display:grid;gap:12px;margin-top:12px}
+.dlg .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.dlg .g2{grid-template-columns:minmax(0,1fr)}}
+.acts{position:sticky;bottom:-20px;background:var(--panel);padding:12px 0 16px;margin-bottom:-20px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ov{padding:0;place-items:stretch}.dlg{max-height:none;height:100%;border-radius:0;padding:16px 16px 20px}}
+.crit label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;font-size:14px;z-index:60;display:none;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
+.tact{background:none;border:0;color:#E3B94F;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;min-height:40px;padding:0 10px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:20px 0 32px}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+</style>
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="row" style="justify-content:space-between"><h3 id="dlgT">Oportunidad</h3><button class="x" id="dlgX" aria-label="Cerrar">✕</button></div>
+  <form id="oppForm">
+    <label class="f">Título<input type="text" name="titulo" required></label>
+    <div class="g2">
+      <label class="f">Entidad<input type="text" name="entidad"></label>
+      <label class="f">Ruta<select name="ruta" id="oRuta"></select></label>
+      <label class="f">Etapa<select name="etapa" id="oEtapa"></select></label>
+      <label class="f">Fecha límite<input type="date" name="limite"></label>
+      <label class="f">Monto aproximado (COP)<input type="number" name="monto" min="0" step="1000" inputmode="numeric" data-money></label>
+      <label class="f">Enlace<input type="url" name="link" placeholder="https://"></label>
+    </div>
+    <label class="f">Notas y próximos pasos<textarea name="notas" id="oNotas" rows="4"></textarea></label><div><button type="button" class="mic" data-mic="#oNotas" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar notas</span></button></div>
+    <fieldset class="crit" style="border:1px solid var(--line);border-radius:12px;padding:10px 14px"><legend class="small" style="font-weight:700;padding:0 6px">¿Vale la pena? Marca lo que se cumple</legend><div id="crit"></div></fieldset>
+    <div class="row acts" style="justify-content:space-between">
+      <button class="btn ghost" type="button" id="oDel">Eliminar</button>
+      <div class="row"><button class="btn" type="button" id="oTaller">Evaluar en el Taller</button><button class="btn pri" type="submit">Guardar</button></div>
+    </div>
+  </form>
+</div></div>
+<div class="ov" id="ovq"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="qT">
+  <div class="row" style="justify-content:space-between"><h3 id="qT"></h3><button class="x" id="qX" aria-label="Cerrar">✕</button></div>
+  <div id="qBody"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="micLive" role="status" aria-live="polite"></div>
+<footer><div class="wrap">
+  <div class="bk">
+    <div><h3>Respaldo de tus datos</h3><p class="small" id="status">Guardado en este navegador mientras se conecta tu cuenta…</p><p class="small" id="bkLast"></p></div>
+    <div class="row"><button class="btn" id="bkDown">Descargar respaldo</button><button class="btn ghost" id="bkCopy">Copiar respaldo</button><label class="btn ghost" for="bkFile" style="display:inline-flex;align-items:center">Cargar respaldo</label><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden></div>
+  </div>
+  <div id="bkConfirm" class="alert" style="margin-top:12px" hidden></div>
+</div></footer>
+
+<script>
+{
+const RUTAS={proyectos:['Formulación de proyectos','var(--red)'],digital:['Herramientas digitales e IA','var(--ind)'],formacion:['Formación y docencia','var(--coral)'],consultoria:['Consultoría turística','var(--ok)'],servicios:['Tours, guianzas y servicios cortos','var(--teal)']};
+const ETAPAS=[['detectada','Detectada'],['evaluando','Evaluando'],['preparando','Preparando'],['enviada','Enviada'],['ganada','Ganada'],['descartada','Descartada']];
+const CRIT=[['perfil','Encaja con mi perfil y experiencia'],['seguro','Puedo hacerlo sin exponerme en zonas de riesgo'],['monto','El monto vale el esfuerzo'],['tiempo','Tengo tiempo para hacerlo bien'],['puertas','Me abre puertas o deja un producto reutilizable']];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const PLAN=[
+['2026-12','Arranque',[['h0a','Definir la meta de ingresos 2027 y repartirla por ruta (pestaña Ingresos)'],['h0b','Inscribirte en los cursos virtuales gratuitos de formulación de proyectos y MGA del DNP'],['h0c','Pasar al tablero las oportunidades y contactos que ya tienes en mente'],['h0d','Hacer la lista de 20 posibles clientes: cabildos, JAC, asociaciones de prestadores, alcaldías y ONG, dentro y fuera del Putumayo']]],
+['2027-01','T1 · Cimientos',[['h1a','Terminar el módulo de teoría de proyectos y marco lógico'],['h1b','Ponerle precio a los 6 servicios del portafolio con tu Sistema de Ingeniería de Costos'],['h1c','Tener 10 conversaciones con posibles clientes'],['h1d','Publicar la primera versión de la vitrina de LAST']]],
+['2027-02','T1 · Cimientos',[['h2a','Aprovechar el Bëtscnaté y la temporada en el Valle de Sibundoy para mostrar tu trabajo'],['h2b','Formular con una comunidad real tu primer perfil de proyecto (árbol de problemas y marco lógico)'],['h2c','Instalar el kit digital piloto con un prestador'],['h2d','Cerrar los detalles del itinerario de 14 días de febrero']]],
+['2027-03','T1 · Cimientos',[['h3a','Cerrar el primer contrato de formulación o del kit digital'],['h3b','Ofrecer experiencias o asesoría a prestadores para Semana Santa'],['h3c','Revisión del trimestre: ingresos contra meta, qué ruta funcionó y qué soltar']]],
+['2027-04','T2 · Vender antes de la veda',[['h4a','Completar MGA: preparación, evaluación y programación'],['h4b','Presentar un proyecto a una fuente de financiación'],['h4c','Llevar propuestas concretas a alcaldías y gobernación antes de junio']]],
+['2027-05','T2 · Vender antes de la veda',[['h5a','Revisar antes del 28 de mayo si se prorrogó el Decreto 893 (PDET) y ajustar el plan'],['h5b','Postular a dos convocatorias de cooperación o de entidades privadas'],['h5c','Conseguir el segundo cliente del kit digital']]],
+['2027-06','T2 · Vender antes de la veda',[['h6a','Cerrar convenios y contratos con entidades territoriales antes del 30 de junio'],['h6b','Revisión de medio año: ingresos, aprendizajes y metas del segundo semestre']]],
+['2027-07','T3 · Producto propio',[['h7a','Ofrecer a candidatos, de cualquier partido, asesoría para el componente de turismo de su programa de gobierno'],['h7b','Lanzar tu producto digital: calculadora de costos o kit como plantilla que se vende a distancia'],['h7c','Grabar una demo corta del kit digital para vender fuera del Putumayo']]],
+['2027-08','T3 · Producto propio',[['h8a','Armar el programa de tu curso o diplomado de diseño de experiencias con identidad territorial'],['h8b','Buscar una institución aliada que lo certifique y enviarle la propuesta']]],
+['2027-09','T3 · Producto propio',[['h9a','Revisión del trimestre'],['h9b','Preparar hoja de vida y soportes para el Banco de Instructores SENA 2028']]],
+['2027-10','T4 · Posicionarse para 2028',[['h10a','Postular al Banco de Instructores SENA 2028 apenas abra'],['h10b','Tener lista una propuesta de componente de turismo para planes de desarrollo 2028–2031']]],
+['2027-11','T4 · Posicionarse para 2028',[['h11a','Contactar a los equipos de empalme de alcaldes y gobernador electos'],['h11b','Ofrecer acompañamiento técnico para el turismo en los planes de desarrollo']]],
+['2027-12','T4 · Posicionarse para 2028',[['h12a','Balance del año: lo que entró por cada ruta, lo que aprendiste y lo que soltaste'],['h12b','Armar la Brújula 2028']]]];
+const FECHAS=[
+['2027-01-04','Arranca la semana 1 del tejido',''],
+['2027-02-08','Bëtscnaté, Carnaval del Perdón en el Valle de Sibundoy (lunes de carnaval)',''],
+['2027-03-21','Empieza Semana Santa (hasta el 28 de marzo)',''],
+['2027-05-28','Vence el Decreto 893, base de los PDET, salvo que se apruebe una prórroga','https://apicongresovisible.uniandes.edu.co/uploads/proyecto-ley/14108/125/25.pdf'],
+['2027-06-30','Abre la inscripción de candidatos y empieza la restricción a convenios interadministrativos de alcaldías y gobernación (Ley de Garantías)','https://www.colombiacompra.gov.co/wp-content/uploads/2024/09/cce_ley_de_garantias_v2_2023_1.pdf'],
+['2027-07-31','Cierra la inscripción de candidatos','https://www.elpais.com.co/politica/cuando-seran-las-elecciones-territoriales-de-2027-estas-son-las-fechas-clave-2803.html'],
+['2027-10-31','Elecciones de alcaldes, gobernadores, concejos y asambleas','https://www.noticiasrcn.com/colombia/calendario-electoral-colombia-2027-1076224'],
+['2027-11-30','Cierre aproximado del Banco de Instructores SENA 2028 (en 2026 cerró el 30 de noviembre)','https://telemedellin.tv/banco-instructores-sena-2027-cierran-inscripciones/']];
+const RUTA={
+proyectos:[['p1','Teoría de proyectos y marco lógico','Árbol de problemas y de objetivos de un caso real del Valle de Sibundoy','Cursos virtuales del DNP','https://dnp.gov.co/LaEntidad_/Paginas/Oferta-institucional-cursos-virtuales.aspx'],['p2','MGA Web: identificación y preparación','Un proyecto de práctica cargado en MGA Web de principio a fin','Capacitaciones MGA del DNP','https://dnp.gov.co/LaEntidad_/subdireccion-general-inversiones-seguimiento-evaluacion/direccion-proyectos-informacion-para-inversion-publica/Paginas/ciclos-capacitaciones.aspx'],['p3','Presupuesto y cadena de valor','El presupuesto del proyecto armado con tu Sistema de Ingeniería de Costos','',''],['p4','Fuentes de financiación','Mapa de 10 fuentes (regalías, cooperación, convocatorias privadas) con requisitos y fechas, en tu tablero de oportunidades','',''],['p5','Primer proyecto real','Un perfil formulado con una comunidad y presentado a una fuente','',''],['p6','Vender el servicio','Una propuesta comercial enviada y tu modelo de cobro definido','','']],
+digital:[['d1','Inventario de tus herramientas','Lista de lo que ya construiste (calculadora, calendario de reservas, plantillas) y qué problema resuelve cada una','',''],['d2','IA aplicada a prestadores','Un manual de 10 instrucciones listas para contenido, respuestas a clientes, fichas y cotizaciones','',''],['d3','Piloto con un prestador','Un caso documentado: cómo trabajaba antes, qué instalaste y qué cambió','',''],['d4','Precio y modelo','Instalación más mensualidad de soporte, con el precio sacado de tu ingeniería de costos','',''],['d5','Vender a distancia','Una demo en video de 2 minutos y la página del servicio en la vitrina de LAST','','']],
+formacion:[['f1','De material a módulos','Tus guiones, el taller de experiencias y el método de costos convertidos en módulos de clase','',''],['f2','Programa propio','El programa de un curso o diplomado: objetivos, horas, módulos y evaluación','',''],['f3','Aliado certificador','Una propuesta enviada a una universidad, cámara de comercio u otra entidad que certifique','',''],['f4','SENA 2028','Hoja de vida y soportes listos para el Banco de Instructores antes de octubre','Agencia Pública de Empleo del SENA','https://ape.sena.edu.co/Paginas/Inicio.aspx']]};
+const RUTAT={proyectos:'Formulación y gestión de proyectos · apuesta principal',digital:'Herramientas digitales e IA · ingreso a distancia',formacion:'Formación y docencia · respaldo'};
+const SERV=[
+['Formulación de proyectos para comunidades','Cabildos, JAC, asociaciones de prestadores y cooperativas que tienen una idea y necesitan convertirla en un proyecto que se pueda financiar.','Tu trabajo con juntas de acción comunal, la ART y comunidades del Putumayo.','proyectos'],
+['Kit digital para prestadores','Hoteles, posadas y operadores pequeños: calculadora de costos y precios, calendario de reservas y respuestas a clientes con IA.','La calculadora con ingeniería de costos y el calendario de disponibilidad que ya construiste.','digital'],
+['Diagnóstico turístico exprés','Alcaldías, asociaciones y ONG que necesitan saber en pocos días qué tiene su territorio y por dónde empezar.','Las fichas de caracterización de prestadores y los guiones interpretativos PDET.','consultoria'],
+['Taller de diseño de experiencias','Grupos de prestadores, jóvenes y entidades que forman emprendedores.','Los talleres de Mocoa y San Miguel y la formación de 120 horas con CONEXIÓN.','formacion'],
+['Componente de turismo para programas y planes','Candidatos de cualquier partido (julio a octubre) y alcaldías electas (noviembre de 2027 a mayo de 2028).','Conoces el turismo de los municipios del Putumayo por dentro.','consultoria'],
+['Guion interpretativo y producto turístico','Destinos y prestadores que quieren contar su territorio y venderlo como experiencia.','Los guiones interpretativos que entregaste en el contrato PDET.','consultoria']];
+const PERFIL='Contexto del usuario: Darwing Stiven Muñoz (Stiventuras), Ingeniero en Turismo, consultor independiente con la marca LAST Consultoría e Innovación, con base en Sibundoy (Alto Putumayo, Colombia). Experiencia: turismo comunitario y regenerativo, diseño de producto y experiencias turísticas, guiones interpretativos para municipios PDET, fichas de caracterización de prestadores, talleres de creación de experiencias, una formación de 120 horas a jóvenes con CONEXIÓN Colombia, trabajo con la Agencia de Renovación del Territorio, el Ministerio de Cultura, juntas de acción comunal y la Institución Etnoeducativa Kamëntsá. Conoce las culturas Kamëntsá, Inga y Kofán. Tiene su propio Sistema de Ingeniería de Costos para calcular precios. En 2027 apuesta por la formulación de proyectos (MGA, marco lógico, regalías, cooperación), por herramientas digitales con IA para prestadores y por la formación.';
+const REGLAS='Reglas: escribe en español de Colombia, claro y profesional. No inventes cifras, nombres, fechas, entidades ni datos: donde falte un dato escribe PENDIENTE POR CONFIRMAR. No inventes precios: usa solo los que vengan en el caso; si no hay, escribe PRECIO SEGÚN INGENIERÍA DE COSTOS. Usa títulos cortos y listas cuando ayuden. Texto plano, sin markdown con asteriscos ni almohadillas.';
+const TIPOS={
+perfil:['Perfil de proyecto','Describe la idea, la comunidad o entidad, el lugar y el problema que quieren resolver.',x=>`Formula un perfil de proyecto con enfoque de marco lógico a partir de este caso. Incluye: problema central, causas y efectos, población afectada, objetivo general y específicos, alternativa de solución, actividades principales, productos e indicadores, posibles fuentes de financiación en Colombia (regalías, cooperación, convocatorias) explicando por qué encajan, riesgos y una lista de preguntas que hay que resolver con la comunidad antes de formularlo en MGA.\n\nCaso:\n${x}`],
+propuesta:['Propuesta comercial','Di para quién es, qué servicio necesita y lo que sepas del contexto.',x=>`Redacta una propuesta comercial de LAST Consultoría e Innovación. Estructura: presentación breve, entendimiento de la necesidad, objetivo, alcance y entregables, metodología por fases, cronograma por semanas, equipo, inversión (el precio del caso si viene; si no, PRECIO SEGÚN INGENIERÍA DE COSTOS), condiciones y cierre con siguiente paso.\n\nCaso:\n${x}`],
+mensaje:['Mensaje de prospección','A quién le escribes, qué sabes de esa persona o entidad y qué quieres lograr.',x=>`Escribe dos versiones de un primer contacto: un mensaje de WhatsApp de máximo 80 palabras y un correo de máximo 180 palabras con asunto. Deben ser cercanos, concretos, mostrar una prueba de experiencia relevante y terminar con una pregunta fácil de responder.\n\nCaso:\n${x}`],
+evaluar:['Evaluar convocatoria','Pega los términos de referencia o la descripción de la convocatoria.',x=>`Evalúa esta convocatoria para el usuario. Entrega: resumen en 3 líneas, requisitos habilitantes y si los cumple o qué falta (PENDIENTE POR CONFIRMAR si no se sabe), qué tan bien encaja con su perfil del 1 al 5 y por qué, riesgos (incluido trabajo de campo en zonas con problemas de orden público), documentos que debe preparar, cronograma inverso desde la fecha límite y una recomendación final: ir o no ir.\n\nConvocatoria:\n${x}`],
+clase:['Sesión de formación','Tema, público, duración y lugar de la sesión.',x=>`Diseña una sesión de formación práctica. Incluye: objetivo de aprendizaje, agenda con tiempos, actividades participativas, materiales, cómo se evalúa lo aprendido y un ejercicio de aplicación con el territorio de los participantes.\n\nCaso:\n${x}`],
+radar:['Radar manual','Opcional: un tema, municipio o tipo de contrato. Toca el botón, pega la instrucción en un chat de Claude con búsqueda web y pega aquí la respuesta para importarla al tablero.',x=>`Busca en la web oportunidades ABIERTAS o que abrirán pronto para este consultor: convocatorias, términos de referencia, consultorías individuales, contratos de prestación de servicios, licitaciones pequeñas y procesos de formación de formadores. Prioriza el Putumayo y el sur de Colombia (Nariño, Cauca, Caquetá, Amazonía) y trabajos que se puedan hacer a distancia. Revisa SECOP II, MinCIT y su portal de convocatorias de turismo, FONTUR, ProColombia, iNNpulsa, SENA, Agencia de Renovación del Territorio, PNUD (UNGM), WCS Colombia, Unión Europea, GIZ, APC Colombia, la Institución Universitaria del Putumayo, la Gobernación y las alcaldías del Putumayo.${x?`\nEnfócate en: ${x}`:''}\nIncluye solo oportunidades que verificaste en una página que leíste. No inventes fechas ni montos.\nResponde SOLO con una línea por oportunidad, máximo 10, con este formato exacto:\nRADAR | título | entidad | ruta | fecha de cierre AAAA-MM-DD o vacío | enlace https | qué piden y por qué encaja, en una frase\nDonde ruta es una de: proyectos, digital, formacion, consultoria, servicios.`],
+coach:['Coach de la semana','Escribe cómo te sientes con la semana o qué te preocupa. El asistente lee tu tablero.',x=>`Actúa como coach de negocio para un consultor independiente. Con los datos de su tablero, dile en pocas líneas: las 3 acciones de mayor impacto para esta semana y por qué, qué oportunidad debería soltar o priorizar, y un riesgo que no debe perder de vista. Sé directo y concreto.\n\nDatos del tablero:\n${tablero()}\n\nLo que dice el usuario:\n${x||'(sin comentario)'}`]};
+
+const MIC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const S={opps:{},ingresos:{},semanas:{},hitos:{},ruta:{},config:{},notas:{},taller:{},fechas:{}};
+const COLS=Object.keys(S);
+let dict=null,micTarget=null,micBtn=null,rec=null,micBase='';
+let db=null,sampleFn=null,pending=false,selWeek=null,editId=null,tipo='perfil',ctrl=null,editIng=null,pendingNoteDel=null,nudge=false;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+let TODAY=ymd(new Date());
+const days=s=>Math.round((parse(s)-parse(TODAY))/864e5);
+const fd=s=>{const d=parse(s);return `${d.getDate()} ${MESC[d.getMonth()]}`};
+const cop=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(n)||0);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function iso(dt){const d=new Date(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate()));const k=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-k);const y=d.getUTCFullYear();const w=Math.ceil(((d-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+pad(w)}
+function monday(id){const [y,w]=id.split('-W').map(Number);const j=new Date(y,0,4);const k=j.getDay()||7;return new Date(y,0,4-(k-1)+(w-1)*7)}
+function weekLabel(id){const m=monday(id),e=new Date(m);e.setDate(m.getDate()+6);const n=Number(id.split('-W')[1]);return `Semana ${n} · ${m.getDate()} ${MESC[m.getMonth()]} – ${e.getDate()} ${MESC[e.getMonth()]}`}
+function shift(id,k){const m=monday(id);m.setDate(m.getDate()+7*k);return iso(m)}
+let CUR=iso(new Date());selWeek=CUR;
+const nowStr=()=>{const d=new Date();return `${TODAY} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function refreshDay(){const t=ymd(new Date());if(t===TODAY)return;const was=selWeek===CUR;TODAY=t;CUR=iso(new Date());if(was)selWeek=CUR;render()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});setInterval(refreshDay,600000);
+function toast(t,act){const e=$('#toast');e.innerHTML='';const sp=document.createElement('span');sp.textContent=t;e.appendChild(sp);if(act){const b=document.createElement('button');b.className='tact';b.type='button';b.textContent=act.label;b.onclick=()=>{e.style.display='none';act.fn()};e.appendChild(b)}e.style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',act?10000:2600)}
+
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem('brujula2027')||'null');if(j)for(const c of COLS)S[c]=j[c]||{}}catch(e){}}
+function lsSave(){try{localStorage.setItem('brujula2027',JSON.stringify(S))}catch(e){}}
+async function put(c,id,data){S[c][id]=data;render();if(db){try{await db.collection(c).doc(id).set(data)}catch(e){toast('No se pudo guardar en tu cuenta. Revisa la conexión.')}}else lsSave()}
+async function del(c,id,quiet){const old=S[c][id];delete S[c][id];render();if(db){try{await db.collection(c).doc(id).delete()}catch(e){toast('No se pudo borrar.');return}}else lsSave();if(!quiet&&old)toast('Borrado.',{label:'Deshacer',fn:()=>put(c,id,old)})}
+const cfg=()=>S.config.main||{};
+
+function blurNow(){const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();pending=false}
+function editing(){if(micTarget)return true;const a=document.activeElement;return a&&a.closest('main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox'}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editing()){pending=false;render()}},0));
+function view(){const h=location.hash.slice(1);return ['hoy','oportunidades','ingresos','ruta','calendario','portafolio','taller'].includes(h)?h:'hoy'}
+function render(){if(editing()){pending=true;return}
+  const v=view();document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#nav a,#bnav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));$('#bMore').classList.toggle('on',['ruta','calendario','portafolio'].includes(v));
+  const dd=days('2027-01-01');$('#countdown').textContent=dd>0?`Faltan ${dd} días para 2027`:weekLabel(CUR);
+  ({hoy:rHoy,oportunidades:rOpps,ingresos:rIng,ruta:rRuta,calendario:rCal,portafolio:rServ,taller:rTaller})[v]();updateMics()}
+
+/* Datos derivados */
+function hitosMes(m){const pl=PLAN.find(p=>p[0]===m);const base=pl?pl[2].map(([id,t])=>{const h=S.hitos[id]||{};return h.oculto?null:[id,h.texto||t]}).filter(Boolean):[];const extra=Object.entries(S.hitos).filter(([,h])=>h&&h.custom&&h.mes===m).map(([id,h])=>[id,h.texto||'']);return base.concat(extra)}
+function allFechas(){return FECHAS.map(f=>({fecha:f[0],texto:f[1],link:f[2]})).concat(Object.entries(S.fechas).map(([id,f])=>({fecha:f.fecha,texto:f.texto,id}))).filter(f=>/^\d{4}-\d{2}-\d{2}$/.test(f.fecha||'')).sort((a,b)=>a.fecha<b.fecha?-1:1)}
+const neto=()=>cfg().medida==='neto';
+const val=i=>(Number(i.monto)||0)-(neto()?(Number(i.costo)||0):0);
+
+/* Hoy */
+function wState(id){const s=S.semanas[id];if(!s)return '';if(s.cerrada)return 'done';return (s.items||[]).some(i=>i.h||i.t)?'part':''}
+function rHoy(){
+  const nb=$('#bkNudge');nb.hidden=!nudge;if(nudge)nb.innerHTML='<p>Semana tejida. Guarda un respaldo de tus datos: toma unos segundos.</p><div class="row" style="margin-top:8px"><button class="btn pri" id="nudgeYes">Descargar respaldo</button><button class="btn" id="nudgeNo">Ahora no</button></div>';
+  {const rn=$('#radarNew'),n=(typeof rNuevos==='function'&&typeof RG!=='undefined')?rNuevos():0;rn.hidden=!n;if(n)rn.innerHTML=`<p>El radar encontró ${n} ${n===1?'oportunidad nueva':'oportunidades nuevas'} para ti en SECOP II, APC Colombia o elempleo.com.</p><div class="row" style="margin-top:8px"><a class="btn pri" href="#oportunidades">Verlas</a></div>`}
+  const dd=days('2027-01-01'),a=$('#arranque');
+  a.hidden=dd<=0;if(dd>0)a.textContent=`Estás en el arranque: ${dd} días para que empiece 2027. Usa estas semanas para dejar listos los hitos de diciembre del calendario; las semanas de arranque aparecen en la primera fila del tejido.`;
+  const rows=[];
+  const pre=['2026-W50','2026-W51','2026-W52','2026-W53'];
+  const cell=id=>{const n=Number(id.split('-W')[1]);return `<button class="cell ${wState(id)} ${id===CUR?'cur':''} ${id===selWeek?'sel':''}" data-w="${id}" aria-label="${esc(weekLabel(id))}" title="${esc(weekLabel(id))}"></button>`};
+  rows.push(`<div class="tjrow"><b>Dic</b><div class="tj">${pre.map(cell).join('')}</div></div>`);
+  for(let q=0;q<4;q++){const ids=[];for(let w=q*13+1;w<=q*13+13;w++)ids.push('2027-W'+pad(w));rows.push(`<div class="tjrow"><b>T${q+1}</b><div class="tj">${ids.map(cell).join('')}</div></div>`)}
+  $('#tejido').innerHTML=rows.join('');
+  let done=0;for(let w=1;w<=52;w++)if(wState('2027-W'+pad(w))==='done')done++;
+  $('#tjsum').textContent=`${done} de 52 semanas tejidas`;
+  rWeek();
+  const tot=ing27(),meta=Number(cfg().meta)||0;
+  $('#hoyIng').innerHTML=meta?`<div class="big">${esc(cop(tot))}</div><p class="muted" style="margin:6px 0 10px">${neto()?'de ganancia, ':''}de ${esc(cop(meta))} · ${Math.round(tot/meta*100)}%</p><div class="meter"><span style="width:${Math.min(100,tot/meta*100)}%"></span></div>`:`<p class="muted">Aún no tienes meta. <a href="#ingresos">Defínela en Ingresos</a> para ver cuánto llevas.</p>`;
+  $('#hoyFechas').innerHTML=allFechas().filter(f=>days(f.fecha)>=0).slice(0,3).map(f=>`<li><span class="d">${fd(f.fecha)}</span><span>${esc(f.texto)}<br><span class="small">${days(f.fecha)===0?'hoy':'en '+days(f.fecha)+' días'}</span></span></li>`).join('')||'<li class="empty">Sin fechas próximas.</li>';
+  const ns=Object.entries(S.notas).sort((a,b)=>String(a[1].fecha)<String(b[1].fecha)?1:-1);$('#notasN').textContent=ns.length?ns.length+(ns.length===1?' nota':' notas'):'';
+  $('#notas').innerHTML=ns.length?ns.map(([id,n])=>`<li><span class="small">${esc(n.fecha)}</span><p>${esc(n.texto)}</p><div class="row"><button class="btn mini" data-n2o="${esc(id)}">Convertir en oportunidad</button><button class="btn mini" data-n2c="${esc(id)}">Pasar a compromiso</button><button class="btn ghost mini" data-deln="${esc(id)}">Borrar</button></div></li>`).join(''):'<li class="empty">Toca "+ Nota de voz" para guardar una idea al vuelo; después la conviertes en oportunidad o compromiso.</li>';
+  const op=Object.entries(S.opps).filter(([,o])=>o.limite&&!['ganada','descartada'].includes(o.etapa)&&days(o.limite)>=-3).sort((a,b)=>a[1].limite<b[1].limite?-1:1).slice(0,4);
+  $('#hoyOpps').innerHTML=op.length?op.map(([id,o])=>`<li><span class="d">${fd(o.limite)}</span><span><a href="#oportunidades" data-open="${esc(id)}">${esc(o.titulo)}</a><br><span class="small">${days(o.limite)<0?'venció':'en '+days(o.limite)+' días'} · ${esc((ETAPAS.find(e=>e[0]===o.etapa)||['',''])[1])}</span></span></li>`).join(''):'<li class="empty" style="display:block">Nada con fecha límite cerca. <a href="#oportunidades">Agrega oportunidades</a>.</li>';
+}
+function monthKey(id){const m=monday(id);m.setDate(m.getDate()+3);return `${m.getFullYear()}-${pad(m.getMonth()+1)}`}
+function rWeek(){
+  const s=S.semanas[selWeek]||{},items=(s.items&&s.items.length?s.items:[{t:'',h:false},{t:'',h:false},{t:'',h:false}]);
+  const mk=monthKey(selWeek),pl=PLAN.find(p=>p[0]===mk)||PLAN.find(p=>p[0]>mk)||PLAN[0];
+  const pend=hitosMes(pl[0]).filter(h=>!(S.hitos[h[0]]||{}).hecho&&!items.some(i=>i.t===h[1]));
+  $('#week').innerHTML=`<div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center"><button class="x" data-wk="-1" aria-label="Semana anterior">‹</button><div style="text-align:center"><h3>${esc(weekLabel(selWeek))}</h3><span class="small">${esc(pl[1])}${selWeek===CUR?' · esta semana':''}</span></div><button class="x" data-wk="1" aria-label="Semana siguiente">›</button></div>
+  <p class="muted" style="margin:10px 0 4px">Tres compromisos. No más.</p>
+  ${items.map((i,k)=>`<div class="comp ${i.h?'h':''}"><input type="checkbox" data-ci="${k}" ${i.h?'checked':''} aria-label="Hecho"><input type="text" data-ct="${k}" value="${esc(i.t)}" placeholder="Compromiso ${k+1}"></div>`).join('')}
+  ${pend.length?`<p class="small" style="margin-top:10px;font-weight:600">Del plan de ${esc(MES[Number(pl[0].slice(5))-1])} · toca para agregar</p><div class="sug">${pend.map(h=>`<button data-sug="${esc(h[1])}">${esc(h[1])}</button>`).join('')}</div>`:''}
+  <label class="f" style="margin-top:14px">Revisión de la semana: qué salió, qué aprendí, qué cambio<textarea id="refl" rows="3">${esc(s.reflexion||'')}</textarea></label><button type="button" class="mic" data-mic="#refl" hidden>${MIC}<span>Dictar revisión</span></button>
+  <div class="row" style="margin-top:10px"><button class="btn ${s.cerrada?'':'pri'}" id="cerrar">${s.cerrada?'Reabrir semana':'Cerrar semana y tejer'}</button>${s.cerrada?'<span class="small">Semana tejida</span>':''}</div>`;
+}
+function saveWeek(patch){const s=S.semanas[selWeek]||{};const items=(s.items&&s.items.length?s.items:[{t:'',h:false},{t:'',h:false},{t:'',h:false}]).map(i=>({...i}));put('semanas',selWeek,{items,reflexion:s.reflexion||'',cerrada:!!s.cerrada,...patch(items)})}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-w]');if(c){selWeek=c.dataset.w;render();return}
+  const k=e.target.closest('[data-wk]');if(k){selWeek=shift(selWeek,Number(k.dataset.wk));render();return}
+  const sg=e.target.closest('[data-sug]');if(sg){blurNow();saveWeek(items=>{const j=items.findIndex(i=>!i.t);if(j<0){toast('Ya tienes tres compromisos. Cambia uno primero.');return {}}items[j].t=sg.dataset.sug;return {items}});return}
+  if(e.target.id==='cerrar'){blurNow();const s=S.semanas[selWeek]||{};if(!s.cerrada)nudge=true;saveWeek(()=>({cerrada:!s.cerrada,reflexion:$('#refl').value}));if(!s.cerrada)toast('Semana tejida.');return}
+  if(e.target.id==='nudgeYes'){nudge=false;$('#bkDown').click();render();return}
+  if(e.target.id==='nudgeNo'){nudge=false;render();return}
+  const op=e.target.closest('[data-open]');if(op){e.preventDefault();openOpp(op.dataset.open);return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.ci!==undefined){saveWeek(items=>{items[t.dataset.ci].h=t.checked;return {items}})}
+  else if(t.dataset.ct!==undefined){saveWeek(items=>{items[t.dataset.ct].t=t.value.trim();return {items}})}
+  else if(t.id==='refl'){saveWeek(()=>({reflexion:t.value}))}
+  else if(t.dataset.hito){put('hitos',t.dataset.hito,{...(S.hitos[t.dataset.hito]||{}),hecho:t.checked})}
+  else if(t.dataset.hin){const id=t.dataset.hin,h={...(S.hitos[id]||{})},v=t.value.trim();if(!v){if(h.custom)del('hitos',id);else put('hitos',id,{...h,oculto:true})}else put('hitos',id,{...h,texto:v,oculto:false})}
+  else if(t.dataset.precio!==undefined){const c={...cfg(),precios:{...(cfg().precios||{})}};c.precios[t.dataset.precio]=Number(t.value)||0;put('config','main',c)}
+  else if(t.dataset.medida){put('config','main',{...cfg(),medida:t.value})}
+  else if(t.dataset.mod){const r=S.ruta[t.dataset.mod]||{};put('ruta',t.dataset.mod,{...r,hecho:t.checked})}
+  else if(t.dataset.ev){const r=S.ruta[t.dataset.ev]||{};put('ruta',t.dataset.ev,{...r,evidencia:t.value})}
+  else if(t.dataset.meta){const c={...cfg(),metaRuta:{...(cfg().metaRuta||{})}};const v=Number(t.value)||0;if(t.dataset.meta==='total')c.meta=v;else c.metaRuta[t.dataset.meta]=v;put('config','main',c)}
+});
+
+/* Oportunidades */
+function fit(o){return CRIT.filter(c=>(o.criterios||{})[c[0]]).length}
+function rOpps(){
+  rRadar();
+  const f=$('#fRuta');if(f.options.length<2)f.innerHTML+=Object.entries(RUTAS).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+  const list=Object.entries(S.opps).filter(([,o])=>!f.value||o.ruta===f.value);
+  $('#board').innerHTML=ETAPAS.map(([k,n])=>{const it=list.filter(([,o])=>(o.etapa||'detectada')===k).sort((a,b)=>(a[1].limite||'9')<(b[1].limite||'9')?-1:1);
+    return `<div class="col"><h3><span>${n}</span><span class="small">${it.length}</span></h3>${it.map(([id,o])=>{const d=o.limite?days(o.limite):null;const r=RUTAS[o.ruta]||['Sin ruta','var(--soft)'];
+      return `<button class="oc" data-open="${esc(id)}"><b>${esc(o.titulo)}</b><span class="small">${esc(o.entidad||'')}</span><div class="row"><span class="chip" style="color:${r[1]}">${esc(r[0])}</span>${o.origen==='radar'?'<span class="chip">radar</span>':''}</div><div class="row" style="justify-content:space-between"><span class="due ${d!==null&&d<=7?'hot':''}">${d===null?'Sin fecha':d<0?'Venció '+fd(o.limite):fd(o.limite)+' · '+d+' d'}</span><span class="fit">Encaje ${fit(o)}/5</span></div></button>`}).join('')||'<p class="empty">Vacío</p>'}</div>`}).join('');
+}
+$('#fRuta').addEventListener('change',()=>render());
+$('#newOpp').addEventListener('click',()=>openOpp(null));
+$('#goRadar').addEventListener('click',()=>{tipo='radar';location.hash='#taller';setTimeout(()=>rTaller(),0)});
+function openOpp(id){editId=id;const o=id?S.opps[id]||{}:{etapa:'detectada',ruta:'proyectos'};const F=$('#oppForm');
+  $('#oRuta').innerHTML=Object.entries(RUTAS).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+  $('#oEtapa').innerHTML=ETAPAS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+  for(const n of ['titulo','entidad','ruta','etapa','limite','monto','link','notas'])F.elements[n].value=o[n]??'';
+  $('#crit').innerHTML=CRIT.map(([k,n])=>`<label><input type="checkbox" name="c_${k}" ${(o.criterios||{})[k]?'checked':''}>${n}</label>`).join('');
+  $('#dlgT').textContent=id?'Editar oportunidad':'Nueva oportunidad';$('#oDel').hidden=!id;$('#oDel').textContent='Eliminar';$('#oDel').dataset.arm='';
+  $('#ov').classList.add('on');F.elements.titulo.focus()}
+function closeOpp(){$('#ov').classList.remove('on');editId=null;pendingNoteDel=null}
+$('#dlgX').addEventListener('click',closeOpp);
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOpp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeOpp()});
+function readOpp(){const F=$('#oppForm'),o={...(editId?S.opps[editId]:{})};for(const n of ['titulo','entidad','ruta','etapa','limite','link','notas'])o[n]=F.elements[n].value.trim();o.monto=F.elements.monto.value?Number(F.elements.monto.value):null;o.criterios={};for(const [k] of CRIT)o.criterios[k]=F.elements['c_'+k].checked;if(!o.origen)o.origen='manual';if(!o.creado)o.creado=TODAY;return o}
+$('#oppForm').addEventListener('submit',e=>{e.preventDefault();blurNow();const o=readOpp();if(o.link&&!/^https:\/\//.test(o.link))o.link='';put('opps',editId||uid('o'),o);if(pendingNoteDel)del('notas',pendingNoteDel,true);closeOpp();toast('Oportunidad guardada.')});
+$('#oDel').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Toca otra vez para eliminar';return}del('opps',editId);closeOpp()});
+$('#oTaller').addEventListener('click',()=>{const o=readOpp();closeOpp();tipo='evaluar';location.hash='#taller';setTimeout(()=>{$('#tIn').value=`${o.titulo}\nEntidad: ${o.entidad||'PENDIENTE POR CONFIRMAR'}\nFecha límite: ${o.limite||'PENDIENTE POR CONFIRMAR'}\nMonto: ${o.monto?cop(o.monto):'PENDIENTE POR CONFIRMAR'}\nEnlace: ${o.link||''}\nNotas: ${o.notas||''}`;rTaller()},0)});
+
+/* Ingresos */
+const ing27=()=>Object.values(S.ingresos).filter(i=>String(i.fecha).startsWith('2027')).reduce((a,i)=>a+val(i),0);
+function rIng(){
+  const c=cfg(),mr=c.metaRuta||{};
+  $('#metaForm').innerHTML=`<fieldset style="grid-column:1/-1;border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Medir la meta con</legend><div class="row"><label class="row" style="gap:6px;min-height:40px"><input type="radio" name="medida" data-medida="1" value="ventas" ${neto()?'':'checked'} style="width:20px;min-height:0">Lo que cobro</label><label class="row" style="gap:6px;min-height:40px"><input type="radio" name="medida" data-medida="1" value="neto" ${neto()?'checked':''} style="width:20px;min-height:0">Lo que me queda (sin costos)</label></div></fieldset><label class="f">Meta anual (COP)<input type="number" min="0" step="100000" data-meta="total" data-money value="${esc(c.meta||'')}" inputmode="numeric"><span class="fmt">${c.meta?esc(cop(c.meta)):''}</span></label>`+Object.entries(RUTAS).map(([k,v])=>`<label class="f">${esc(v[0])}<input type="number" min="0" step="100000" data-meta="${k}" data-money value="${esc(mr[k]||'')}" inputmode="numeric"><span class="fmt">${mr[k]?esc(cop(mr[k])):''}</span></label>`).join('');
+  const by={};for(const k in RUTAS)by[k]=0;const y27=Object.values(S.ingresos).filter(i=>String(i.fecha).startsWith('2027'));for(const i of y27)by[i.ruta]=(by[i.ruta]||0)+val(i);const ventas=y27.reduce((a,i)=>a+(Number(i.monto)||0),0),costos=y27.reduce((a,i)=>a+(Number(i.costo)||0),0);
+  const tot=ing27(),meta=Number(c.meta)||0;const otros=Object.values(S.ingresos).filter(i=>!String(i.fecha).startsWith('2027')).reduce((a,i)=>a+val(i),0);
+  $('#ingResumen').innerHTML=`<div class="big">${esc(cop(tot))}</div><p class="muted" style="margin:4px 0 10px">${neto()?'Ganancia 2027. ':''}${meta?`${Math.round(tot/meta*100)}% de la meta anual`:'Define una meta para medir el avance'} · cobrado ${esc(cop(ventas))}, costos ${esc(cop(costos))}, te quedan ${esc(cop(ventas-costos))}${otros?` · además ${esc(cop(otros))} registrados en otros años, que no cuentan para 2027`:''}</p>`+Object.entries(RUTAS).map(([k,v])=>{const m=Number(mr[k])||0,p=m?Math.min(100,by[k]/m*100):0;return `<div class="bar"><span>${esc(v[0])}</span><div class="t"><span style="width:${m?p:0}%;background:${v[1]}"></span></div><span class="n">${esc(cop(by[k]))}${m?` / ${Math.round(p)}%`:''}</span></div>`}).join('');
+  const q=[0,0,0,0];for(const i of Object.values(S.ingresos))if(String(i.fecha).startsWith('2027'))q[Math.floor((Number(String(i.fecha).slice(5,7))-1)/3)]+=val(i);
+  const qm=meta/4,mx=Math.max(qm,...q,1);
+  $('#ingTrim').innerHTML=q.map((v,k)=>`<div class="bar"><span>T${k+1}${qm?` · meta ${esc(cop(qm))}`:''}</span><div class="t"><span style="width:${v/mx*100}%;background:${qm&&v>=qm?'var(--ok)':'var(--red)'}"></span></div><span class="n">${esc(cop(v))}</span></div>`).join('');
+  const dv=$('#divers');const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  if(tot>0&&top[1]/tot>.6){dv.hidden=false;dv.textContent=`El ${Math.round(top[1]/tot*100)}% de lo que llevas viene de ${RUTAS[top[0]][0].toLowerCase()}. Si esa fuente se frena, se frena todo: empuja una segunda ruta este trimestre.`}else dv.hidden=true;
+  const rs=$('#ingRuta');if(!rs.options.length)rs.innerHTML=Object.entries(RUTAS).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+  const F=$('#ingForm');if(!F.elements.fecha.value)F.elements.fecha.value=TODAY;$('#ingSubmit').textContent=editIng?'Guardar cambios':'Agregar';$('#ingCancel').hidden=!editIng;$('#ingTitle').textContent=editIng?'Corregir un ingreso':'Registrar un ingreso';
+  const rowsI=Object.entries(S.ingresos).sort((a,b)=>a[1].fecha<b[1].fecha?1:-1);
+  $('#ingTabla').innerHTML=rowsI.length?`<thead><tr><th>Fecha</th><th>Cliente o fuente</th><th>Ruta</th><th>Nota</th><th class="num">Cobrado</th><th class="num">Costos</th><th class="num">Te queda</th><th></th></tr></thead><tbody>${rowsI.map(([id,i])=>`<tr><td>${esc(i.fecha)}</td><td>${esc(i.cliente)}</td><td>${esc((RUTAS[i.ruta]||['—'])[0])}</td><td>${esc(i.nota)}</td><td class="num">${esc(cop(i.monto))}</td><td class="num">${esc(cop(i.costo||0))}</td><td class="num">${esc(cop((Number(i.monto)||0)-(Number(i.costo)||0)))}</td><td style="white-space:nowrap"><button class="x" data-edi="${esc(id)}" aria-label="Corregir ingreso">✎</button><button class="x" data-deling="${esc(id)}" aria-label="Borrar ingreso">✕</button></td></tr>`).join('')}</tbody>`:'<tr><td class="empty">Aún no hay ingresos registrados.</td></tr>';
+}
+const readIng=F=>({fecha:F.elements.fecha.value||TODAY,monto:Number(F.elements.monto.value)||0,costo:Number(F.elements.costo.value)||0,ruta:F.elements.ruta.value,cliente:F.elements.cliente.value.trim(),nota:F.elements.nota.value.trim()});
+function clearIng(F){for(const n of ['monto','costo','cliente','nota'])F.elements[n].value='';F.querySelectorAll('.fmt').forEach(x=>x.textContent='')}
+$('#ingForm').addEventListener('submit',e=>{e.preventDefault();blurNow();const F=e.target,o=readIng(F),id=editIng||uid('i'),was=editIng;editIng=null;clearIng(F);put('ingresos',id,o);toast(was?'Ingreso corregido.':'Ingreso registrado.')});
+$('#ingCancel').addEventListener('click',()=>{editIng=null;clearIng($('#ingForm'));render()});
+document.addEventListener('click',e=>{const ed=e.target.closest('[data-edi]');if(ed){const i=S.ingresos[ed.dataset.edi];if(!i)return;editIng=ed.dataset.edi;const F=$('#ingForm');F.elements.fecha.value=i.fecha||TODAY;F.elements.monto.value=i.monto||'';F.elements.costo.value=i.costo||'';F.elements.ruta.value=i.ruta||'proyectos';F.elements.cliente.value=i.cliente||'';F.elements.nota.value=i.nota||'';render();F.scrollIntoView({block:'center'});return}
+  const b=e.target.closest('[data-deling]');if(!b)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Borrar?';b.style.color='var(--red)';return}del('ingresos',b.dataset.deling)});
+
+/* Ruta */
+function rRuta(){
+  $('#tracks').innerHTML=Object.entries(RUTA).map(([k,mods])=>{const n=mods.filter(m=>(S.ruta[m[0]]||{}).hecho).length;
+    return `<div class="card"><h3 style="color:${RUTAS[k][1]}">${esc(RUTAS[k][0])}</h3><p class="small">${esc(RUTAT[k].split(' · ')[1])}</p><div class="prog"><div class="meter"><span style="width:${n/mods.length*100}%;background:${RUTAS[k][1]}"></span></div>${n}/${mods.length}</div>
+    ${mods.map(m=>{const r=S.ruta[m[0]]||{};return `<div class="mod ${r.hecho?'ok':''}"><label class="h"><input type="checkbox" data-mod="${m[0]}" ${r.hecho?'checked':''}><span>${esc(m[1])}</span></label><p><b>Entregable:</b> ${esc(m[2])}</p>${m[4]?`<p><a href="${esc(m[4])}" target="_blank" rel="noopener">${esc(m[3])}</a></p>`:''}<details ${r.evidencia?'open':''}><summary>Evidencia y notas</summary><textarea data-ev="${m[0]}" id="ev-${m[0]}" rows="3" placeholder="Enlace, archivo o lo que aprendiste">${esc(r.evidencia||'')}</textarea><button type="button" class="mic" data-mic="#ev-${m[0]}" hidden>${MIC}<span>Dictar</span></button></details></div>`}).join('')}</div>`}).join('');
+}
+
+/* Calendario */
+function rCal(){
+  const cm=TODAY.slice(0,7);
+  const AF=allFechas();
+  $('#months').innerHTML=PLAN.map(([m,tema])=>{const [y,mo]=m.split('-').map(Number);const fs=AF.filter(f=>f.fecha.startsWith(m));
+    return `<div class="card mon ${m===cm?'now':''}"><h3><span>${MES[mo-1]} ${y}</span><span class="chip">${esc(tema)}</span></h3>
+    ${fs.map(f=>`<div class="kd"><span class="d">${fd(f.fecha)}</span><span>${esc(f.texto)}${f.link?` · <a href="${esc(f.link)}" target="_blank" rel="noopener">fuente</a>`:''}${f.id?` <button class="x" data-delf="${esc(f.id)}" aria-label="Borrar fecha" style="min-height:32px;min-width:32px">✕</button>`:''}</span></div>`).join('')}
+    <div style="margin-top:8px">${hitosMes(m).map(([id,t])=>{const ok=(S.hitos[id]||{}).hecho;return `<div class="hito ${ok?'ok':''}" style="cursor:default"><label class="row" style="gap:10px;flex:1;align-items:flex-start;flex-wrap:nowrap;cursor:pointer"><input type="checkbox" data-hito="${esc(id)}" ${ok?'checked':''} style="margin-top:2px"><span data-hitxt="${esc(id)}">${esc(t)}</span></label><button class="x" data-edh="${esc(id)}" aria-label="Cambiar hito" style="min-height:32px;min-width:36px">✎</button></div>`}).join('')}</div>
+    <div class="row" style="margin-top:6px;flex-wrap:nowrap"><input type="text" placeholder="Nuevo hito del mes" data-newh="${m}" style="flex:1"><button class="btn mini" data-addh="${m}">Agregar</button></div></div>`}).join('');
+  const now=document.querySelector('.mon.now');if(now&&!rCal.did){rCal.did=1;now.scrollIntoView({block:'nearest'})}
+}
+
+$('#fForm').addEventListener('submit',e=>{e.preventDefault();blurNow();const F=e.target,f={fecha:F.elements.fecha.value,texto:F.elements.texto.value.trim()};if(!f.fecha||!f.texto)return;F.reset();put('fechas',uid('f'),f);toast('Fecha agregada.')});
+document.addEventListener('click',e=>{
+  const df=e.target.closest('[data-delf]');if(df){del('fechas',df.dataset.delf);return}
+  const eh=e.target.closest('[data-edh]');if(eh){const id=eh.dataset.edh,sp=document.querySelector(`[data-hitxt="${CSS.escape(id)}"]`);if(!sp)return;const inp=document.createElement('input');inp.type='text';inp.value=sp.textContent;inp.dataset.hin=id;inp.style.flex='1';sp.replaceWith(inp);inp.focus();return}
+  const ah=e.target.closest('[data-addh]');if(ah){const m=ah.dataset.addh,inp=document.querySelector(`[data-newh="${m}"]`);const v=inp&&inp.value.trim();if(!v){toast('Escribe el hito primero.');return}inp.value='';blurNow();put('hitos',uid('c'),{custom:true,mes:m,texto:v,hecho:false});return}
+});
+
+/* Portafolio */
+function rServ(){
+  const pr=cfg().precios||{};
+  $('#serv').innerHTML=SERV.map((s,i)=>`<div class="card sv"><span class="chip" style="color:${RUTAS[s[3]][1]};align-self:flex-start">${esc(RUTAS[s[3]][0])}</span><h3>${esc(s[0])}</h3><dl><dt>Para quién</dt><dd>${esc(s[1])}</dd><dt>Tu prueba</dt><dd>${esc(s[2])}</dd></dl><label class="f">Precio desde (COP)<input type="number" min="0" step="10000" inputmode="numeric" data-money data-precio="${i}" value="${esc(pr[i]||'')}"><span class="fmt">${pr[i]?esc(cop(pr[i])):'Calcúlalo con tu Sistema de Ingeniería de Costos'}</span></label><div class="row"><button class="btn" data-sv="${i}" data-k="propuesta">Redactar propuesta</button><button class="btn ghost" data-sv="${i}" data-k="mensaje">Mensaje de contacto</button></div></div>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const s=SERV[b.dataset.sv];tipo=b.dataset.k;location.hash='#taller';const pv=(cfg().precios||{})[b.dataset.sv];setTimeout(()=>{$('#tIn').value=`Servicio: ${s[0]}\nPrecio desde: ${pv?cop(pv):'PENDIENTE (calcúlalo con tu ingeniería de costos)'}\nCliente: \nLo que sé del cliente: \nQué necesita: `;rTaller();$('#tIn').focus()},0)});
+
+/* Taller */
+function tablero(){const op=Object.values(S.opps).filter(o=>!['ganada','descartada'].includes(o.etapa)).map(o=>`- ${o.titulo} (${o.etapa}, límite ${o.limite||'sin fecha'}, encaje ${fit(o)}/5)`).join('\n')||'- sin oportunidades abiertas';const w=S.semanas[CUR]||{};const it=(w.items||[]).filter(i=>i.t).map(i=>`- ${i.t}${i.h?' (hecho)':''}`).join('\n')||'- sin compromisos';const pl=PLAN.find(p=>p[0]===monthKey(CUR))||PLAN[0];const hp=hitosMes(pl[0]).filter(h=>!(S.hitos[h[0]]||{}).hecho).map(h=>'- '+h[1]).join('\n');return `Fecha: ${TODAY}\nOportunidades abiertas:\n${op}\nCompromisos de esta semana:\n${it}\nHitos pendientes del mes (${pl[1]}):\n${hp}\nIngresos 2027: ${cop(ing27())} de una meta de ${cfg().meta?cop(cfg().meta):'sin definir'}`}
+function prompt(){return `${PERFIL}\n\n${REGLAS}\n\n${TIPOS[tipo][2]($('#tIn').value.trim())}`}
+function rTaller(){
+  $('#tipos').innerHTML=Object.entries(TIPOS).map(([k,v])=>`<button class="${k===tipo?'on':''}" data-tipo="${k}">${esc(v[0])}</button>`).join('');
+  $('#tipoHint').textContent=TIPOS[tipo][1];
+  $('#tGo').textContent=sampleFn?'Generar':'Copiar instrucción para pegar en Claude';
+  const st=$('#tState');if(!sampleFn)st.textContent='El asistente se activa al abrir esta página en claude.ai.';else if(st.textContent.startsWith('El asistente se activa'))st.textContent='';
+  if(tipo==='radar')$('#tGo').textContent='Copiar instrucción del radar';
+  $('#tImport').hidden=tipo!=='radar';
+  const sel=$('#tOppSel'),cur=sel.value;sel.innerHTML='<option value="">Elige una oportunidad…</option>'+Object.entries(S.opps).filter(([,o])=>!['ganada','descartada'].includes(o.etapa)).sort((a,b)=>String(a[1].titulo).localeCompare(String(b[1].titulo))).map(([id,o])=>`<option value="${esc(id)}">${esc(String(o.titulo).slice(0,70))}</option>`).join('');sel.value=cur&&S.opps[cur]?cur:'';
+  const hs=Object.entries(S.taller).sort((a,b)=>String(a[1].fecha)<String(b[1].fecha)?1:-1);
+  $('#tHist').innerHTML=hs.length?hs.map(([id,h])=>`<li><span class="small">${esc((TIPOS[h.tipo]||['Taller'])[0])} · ${esc(h.fecha)}</span><p>${esc(String(h.salida).slice(0,160))}${String(h.salida).length>160?'…':''}</p><div class="row"><button class="btn mini" data-tho="${esc(id)}">Abrir</button><button class="btn ghost mini" data-thd="${esc(id)}">Borrar</button></div></li>`).join(''):'<li class="empty">Aún no hay respuestas guardadas.</li>';
+}
+function saveHist(salida,entrada){salida=String(salida||'').trim();if(!salida)return false;put('taller',uid('t'),{tipo,entrada:String(entrada||'').slice(0,2000),salida:salida.slice(0,20000),fecha:nowStr()});const hs=Object.entries(S.taller).sort((a,b)=>String(a[1].fecha)<String(b[1].fecha)?1:-1);hs.slice(20).forEach(([id])=>del('taller',id,true));return true}
+function importRadar(){const lines=$('#tOut').value.split('\n').map(l=>l.trim()).filter(l=>/^RADAR\s*\|/i.test(l));let n=0;const seen=new Set(Object.values(S.opps).map(o=>(o.link||'')+'|'+String(o.titulo||'').toLowerCase()));
+  for(const l of lines){const p=l.split('|').map(x=>x.trim());const titulo=p[1],entidad=p[2]||'',ruta=(p[3]||'').toLowerCase(),limite=p[4]||'',link=p[5]||'',nota=p.slice(6).join(' | ');if(!titulo)continue;const key=(/^https:\/\//.test(link)?link:'')+'|'+titulo.toLowerCase();if(seen.has(key))continue;seen.add(key);
+    put('opps',uid('o'),{titulo:titulo.slice(0,160),entidad:entidad.slice(0,120),ruta:RUTAS[ruta]?ruta:'proyectos',etapa:'detectada',limite:/^\d{4}-\d{2}-\d{2}$/.test(limite)?limite:'',monto:null,link:/^https:\/\//.test(link)?link:'',notas:nota.slice(0,1000),criterios:{},origen:'radar',creado:TODAY});n++}
+  toast(n?`${n} oportunidades nuevas en el tablero.`:'No encontré líneas nuevas que empiecen por RADAR.')}
+$('#tImport').addEventListener('click',importRadar);
+$('#tSave').addEventListener('click',()=>{if(saveHist($('#tOut').value,$('#tIn').value))toast('Guardado en el historial.');else toast('No hay nada que guardar.')});
+$('#tToOpp').addEventListener('click',()=>{const id=$('#tOppSel').value,t=$('#tOut').value.trim();if(!id){toast('Elige una oportunidad.');return}if(!t){toast('No hay resultado que guardar.');return}const o=S.opps[id];if(!o)return;put('opps',id,{...o,notas:(o.notas?o.notas+'\n\n':'')+`— Taller IA · ${TIPOS[tipo][0]} · ${TODAY} —\n`+t.slice(0,8000)});toast('Guardado en las notas de la oportunidad.')});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-tho]');if(o){const h=S.taller[o.dataset.tho];if(!h)return;if(TIPOS[h.tipo])tipo=h.tipo;$('#tIn').value=h.entrada||'';$('#tOut').value=h.salida||'';rTaller();$('#tOut').scrollIntoView({block:'center'});return}
+  const d=e.target.closest('[data-thd]');if(d)del('taller',d.dataset.thd)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tipo]');if(b){tipo=b.dataset.tipo;rTaller()}});
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado.')}catch(e){toast('No se pudo copiar; selecciona el texto.')}}
+$('#tGo').addEventListener('click',async()=>{
+  const x=$('#tIn').value.trim();if(!x&&tipo!=='coach'&&tipo!=='radar'){toast('Escribe el caso primero.');$('#tIn').focus();return}
+  if(tipo==='radar'){copy(prompt());$('#tState').textContent='Instrucción copiada. Pégala en un chat de Claude con búsqueda web y pega la respuesta en Resultado.';return}
+  if(!sampleFn){copy(prompt());$('#tState').textContent='Instrucción copiada. Pega la respuesta del chat en Resultado y tócala Guardar.';return}
+  ctrl=new AbortController();$('#tGo').disabled=true;$('#tStop').hidden=false;$('#tState').textContent='Pensando…';const out=$('#tOut');out.value='';
+  try{const r=await sampleFn(prompt(),{signal:ctrl.signal,modelTier:'default',cache:false,onText:({text})=>{out.value=text}});out.value=r.text;saveHist(r.text,x);$('#tState').textContent=r.truncated?'La respuesta quedó cortada; pide que continúe. Quedó en el historial.':'Listo. Quedó en el historial.'}
+  catch(err){if(err&&err.code==='not_granted'){sampleFn=null;rTaller()}$('#tState').textContent=err&&err.code==='rate_limited'?'Demasiadas solicitudes; espera un momento.':(err&&err.name==='AbortError'?'Detenido.':'No se pudo generar. Intenta de nuevo.');if(err&&err.text)out.value=err.text}
+  finally{$('#tGo').disabled=false;$('#tStop').hidden=true}
+});
+$('#tStop').addEventListener('click',()=>ctrl&&ctrl.abort());
+$('#tCopy').addEventListener('click',()=>{const t=$('#tOut').value;if(t)copy(t);else toast('Aún no hay resultado.')});
+
+/* Dictado por voz */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micOk(){return !!dict||(!(window.claude&&window.claude.use)&&!!SR)}
+function updateMics(){const ok=micOk();document.querySelectorAll('.micHint').forEach(h=>h.hidden=ok);document.querySelectorAll('.mic').forEach(b=>{b.hidden=!ok;const on=!!micTarget&&b.dataset.mic===micBtn;b.classList.toggle('on',on);const sp=b.querySelector('span');if(sp){if(!sp.dataset.l)sp.dataset.l=sp.textContent;sp.textContent=on?'Detener':sp.dataset.l}})}
+function live(t){const e=$('#micLive');if(t===null){e.style.display='none';return}e.style.display='block';e.textContent=t}
+function addText(t){if(!micTarget||!t)return;const v=micTarget.value;micTarget.value=v+(v&&!/\s$/.test(v)?' ':'')+t.trim()}
+function micEnd(){const t=micTarget;micTarget=null;micBtn=null;live(null);if(t&&document.contains(t))t.dispatchEvent(new Event('change',{bubbles:true}));updateMics();if(pending){pending=false;render()}}
+function micStart(btn){const t=document.querySelector(btn.dataset.mic);if(!t)return;micTarget=t;micBtn=btn.dataset.mic;updateMics();live('Escuchando… habla con calma; toca Detener al terminar.');
+  if(dict){dict.start().catch(err=>{const c=err&&err.code;if(c==='not_granted'){dict=null;toast('Sin permiso de micrófono: escribe o usa el micrófono del teclado.')}else toast('No se pudo iniciar el dictado.');micEnd()});return}
+  try{rec=new SR();rec.lang='es-CO';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)addText(r[0].transcript);else part+=r[0].transcript}live(part?'Escuchando… '+part:'Escuchando…')};
+    rec.onerror=e=>{if(e.error==='not-allowed')toast('Sin permiso de micrófono.');else if(e.error!=='no-speech'&&e.error!=='aborted')toast('El dictado necesita internet.')};
+    rec.onend=()=>{rec=null;micEnd()};rec.start()}catch(err){toast('Este navegador no permite dictado.');micEnd()}}
+async function micStop(){if(dict){try{await dict.stop()}catch(e){}micEnd()}else if(rec){try{rec.stop()}catch(e){micEnd()}}else micEnd()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(!b)return;e.preventDefault();if(micTarget){micStop();return}micStart(b)});
+
+/* Captura rápida y notas */
+function openQuick(k){const b=$('#qBody');
+  if(k==='ing'){$('#qT').textContent='Registrar un ingreso';b.innerHTML=`<form id="qIng" style="display:grid;gap:12px;margin-top:12px"><div class="g2"><label class="f">Monto cobrado (COP)<input type="number" name="monto" min="0" step="1000" required inputmode="numeric" data-money></label><label class="f">Costos (COP, opcional)<input type="number" name="costo" min="0" step="1000" inputmode="numeric" data-money></label><label class="f">Ruta<select name="ruta">${Object.entries(RUTAS).map(([k,v])=>`<option value="${k}" ${k==='servicios'?'selected':''}>${esc(v[0])}</option>`).join('')}</select></label><label class="f">Fecha<input type="date" name="fecha" value="${TODAY}" required></label></div><label class="f">Cliente o fuente<input type="text" name="cliente"></label><label class="f">Nota<input type="text" name="nota"></label><div class="row acts" style="justify-content:flex-end"><button class="btn pri" type="submit">Guardar ingreso</button></div></form>`}
+  else{$('#qT').textContent='Nota rápida';b.innerHTML=`<div style="display:grid;gap:10px;margin-top:12px"><textarea id="qNota" rows="7" placeholder="Habla o escribe la idea, el contacto o lo que tengas que recordar."></textarea><div class="row"><button type="button" class="mic" data-mic="#qNota">${MIC}<span>Dictar</span></button></div><p class="small micHint" hidden>Para dictar, abre esta página en Chrome o usa el micrófono del teclado de tu celular.</p><div class="row acts" style="justify-content:flex-end"><button class="btn pri" type="button" id="qNotaSave">Guardar nota</button></div></div>`}
+  $('#ovq').classList.add('on');updateMics();
+  if(k==='nota'){const m=b.querySelector('[data-mic]');if(micOk())micStart(m);else $('#qNota').focus()}else b.querySelector('[name=monto]').focus()}
+function closeQuick(){if(micTarget)micStop();$('#ovq').classList.remove('on');$('#qBody').innerHTML=''}
+$('#qX').addEventListener('click',closeQuick);
+$('#ovq').addEventListener('click',e=>{if(e.target.id==='ovq')closeQuick()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ovq').classList.contains('on'))closeQuick()});
+document.addEventListener('submit',e=>{if(e.target.id!=='qIng')return;e.preventDefault();const o=readIng(e.target);put('ingresos',uid('i'),o);closeQuick();toast('Ingreso registrado.')});
+document.addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]');if(q){if(q.dataset.q==='opp')openOpp(null);else openQuick(q.dataset.q);return}
+  if(e.target.id==='qNotaSave'){(async()=>{if(micTarget){await micStop();await new Promise(r=>setTimeout(r,450))}const el=$('#qNota');const t=el?el.value.trim():'';if(!t){toast('La nota está vacía.');return}put('notas',uid('n'),{texto:t.slice(0,4000),fecha:nowStr()});closeQuick();toast('Nota guardada en Hoy.')})();return}
+  const no=e.target.closest('[data-n2o]');if(no){const n=S.notas[no.dataset.n2o];if(!n)return;openOpp(null);const F=$('#oppForm');F.elements.titulo.value=n.texto.split('\n')[0].slice(0,90);F.elements.notas.value=n.texto;pendingNoteDel=no.dataset.n2o;return}
+  const nc=e.target.closest('[data-n2c]');if(nc){const id=nc.dataset.n2c,n=S.notas[id];if(!n)return;selWeek=CUR;const s=S.semanas[CUR]||{};const items=(s.items&&s.items.length?s.items:[{t:'',h:false},{t:'',h:false},{t:'',h:false}]);if(!items.some(i=>!i.t)){toast('Ya tienes tres compromisos esta semana.');return}saveWeek(it=>{it[it.findIndex(i=>!i.t)].t=n.texto.replace(/\s+/g,' ').slice(0,140);return {items:it}});del('notas',id,true);toast('Pasó a los compromisos de esta semana.');return}
+  const dn=e.target.closest('[data-deln]');if(dn){del('notas',dn.dataset.deln);return}
+  if(e.target.closest('#bMore')){const m=$('#more');m.hidden=!m.hidden;$('#bMore').setAttribute('aria-expanded',String(!m.hidden));return}
+  if(!e.target.closest('#more'))$('#more').hidden=true;
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('input[data-money]'))return;let f=t.parentElement.querySelector('.fmt');if(!f){f=document.createElement('span');f.className='fmt';t.after(f)}f.textContent=t.value?cop(t.value):''});
+
+/* Respaldo */
+let dl=null,pendingImport=null;
+const STANDALONE=!(window.claude&&window.claude.use);
+function backupJSON(){return JSON.stringify({app:'brujula2027',version:1,exportado:new Date().toISOString(),datos:S},null,1)}
+function markBackup(){try{localStorage.setItem('brujula2027_bk',TODAY)}catch(e){}showLast()}
+function showLast(){let d=null;try{d=localStorage.getItem('brujula2027_bk')}catch(e){}$('#bkLast').textContent=d?`Último respaldo desde este dispositivo: ${fd(d)}${days(d)<-7?' · hace más de una semana, descarga uno nuevo':''}`:'Aún no has descargado un respaldo desde este dispositivo.'}
+$('#bkDown').addEventListener('click',async()=>{
+  const name=`brujula2027-respaldo-${TODAY}.json`,data=backupJSON();
+  if(dl){try{await dl.save({filename:name,data});markBackup();toast('Respaldo descargado.')}catch(e){toast('No se descargó. Usa "Copiar respaldo".')}return}
+  if(STANDALONE){try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);markBackup();toast('Respaldo descargado.')}catch(e){toast('No se pudo descargar. Usa "Copiar respaldo".')}return}
+  toast('La descarga no está disponible aquí. Usa "Copiar respaldo".')});
+$('#bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backupJSON());markBackup();toast('Respaldo copiado. Pégalo en una nota o en un correo para ti.')}catch(e){toast('No se pudo copiar.')}});
+$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const txt=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=ko;r.readAsText(f)});const j=JSON.parse(txt);if(!j||j.app!=='brujula2027'||typeof j.datos!=='object')throw 0;
+    pendingImport=j.datos;const n=COLS.reduce((a,c)=>a+Object.keys(j.datos[c]||{}).length,0);
+    const box=$('#bkConfirm');box.hidden=false;box.innerHTML=`<p>El respaldo del ${esc(fd(String(j.exportado||'').slice(0,10)||TODAY))} trae ${n} registros. Se combinan con lo que ya tienes: si un registro existe en los dos, gana el del respaldo.</p><div class="row" style="margin-top:10px"><button class="btn pri" id="bkYes">Cargar respaldo</button><button class="btn" id="bkNo">Cancelar</button></div>`}
+  catch(err){toast('Ese archivo no es un respaldo de la Brújula.')}});
+document.addEventListener('click',async e=>{
+  if(e.target.id==='bkNo'){pendingImport=null;$('#bkConfirm').hidden=true}
+  if(e.target.id==='bkYes'&&pendingImport){blurNow();const d=pendingImport;pendingImport=null;$('#bkConfirm').textContent='Cargando…';let k=0;
+    for(const c of COLS){const o=d[c];if(!o||typeof o!=='object')continue;for(const [id,v] of Object.entries(o)){if(!/^[\w-]{1,80}$/.test(id)||!v||typeof v!=='object')continue;S[c][id]=v;if(db){try{await db.collection(c).doc(id).set(v)}catch(err){}}k++}}
+    if(!db)lsSave();$('#bkConfirm').hidden=true;render();toast(`Respaldo cargado: ${k} registros.`)}});
+showLast();
+if(STANDALONE){
+  try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);const t=document.createElement('meta');t.name='theme-color';t.content='#141B2D';document.head.appendChild(t)}catch(e){}
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+}
+
+/* Radar en vivo: SECOP II (datos abiertos), APC Colombia (cooperación), elempleo.com y búsquedas guiadas */
+const RK='brujula2027_radar';
+const RG=(()=>{try{const j=JSON.parse(localStorage.getItem(RK));return j&&typeof j==='object'?j:{}}catch(e){return {}}})();
+for(const k of ['visto','oculto'])if(!RG[k]||typeof RG[k]!=='object')RG[k]={};
+function rgSave(){try{localStorage.setItem(RK,JSON.stringify(RG))}catch(e){}}
+let rView=STANDALONE?'abiertas':'empleos',rBusy=false,rErr='';const rFresh=new Set();
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const PROP=new Set(['PUTUMAYO','SIBUNDOY','MOCOA','COLON','SANTIAGO','ORITO','VILLAGARZON','PUERTO','ASIS','LEGUIZAMO','GUAMUEZ','NARINO','PASTO','IPIALES','TUMACO','CAQUETA','FLORENCIA','CAUCA','POPAYAN','AMAZONAS','LETICIA','COLOMBIA','AMAZONIA','KAMENTSA','CAMENTSA','INGA','KOFAN','COFAN']),ACR=new Set(['SENA','PDET','FONTUR','MINCIT','ART','PNUD','ESE','IE','JAC','SAS','ZIF','BID','GIZ','UE','ICBF','CORPOAMAZONIA','SA','APC','ONG','ONUDI','WWF','FAO','OIM']),MIN=new Set(['de','del','la','las','los','el','y','e','en','para','por','a','al','con']);
+const sc=s=>{s=String(s||'').trim().toLowerCase().replace(/\s+/g,' ');s=s.charAt(0).toUpperCase()+s.slice(1);return s.replace(/[\p{L}.]+/gu,w=>{const n=nrm(w).replace(/\./g,'');return ACR.has(n)?w.toUpperCase():PROP.has(n)?w.charAt(0).toUpperCase()+w.slice(1):w})};
+const tc=s=>sc(s).replace(/[\p{L}]+/gu,(w,i)=>i&&MIN.has(w)?w:w===w.toUpperCase()?w:w.charAt(0).toUpperCase()+w.slice(1));
+const RPOS=[['TURISMO COMUNITARIO',5],['ECOTURIS',5],['ETNOTURIS',5],['AVITURIS',5],['TURISMO DE NATURALEZA',5],['PRODUCTO TURIS',5],['PRODUCTOS TURIS',5],['RUTA TURIS',5],['RUTAS TURIS',5],['INVENTARIO TURIS',5],['PLAN DE DESARROLLO TURIS',5],['ORDENAMIENTO ECOTUR',4],['GUION',4],['INTERPRETACION',3],['DIPLOMADO',3],['BIOCOMERCIO',3],['NEGOCIOS VERDES',3],['TURIS',3],['DESTINO',1],['PATRIMONI',2],['CULTURA',1],['ARTESAN',1],['FORMULACION',2],['CAPACITACION',2],['FORMACION',2],['ASISTENCIA TECNICA',2],['ACOMPANAMIENTO',2],['CONSULTORIA',2],['FORTALECIMIENTO',1],['EMPRENDIM',1],['COMUNITARI',1],['INDIGENA',1],['CABILDO',1]];
+const RNEG=['VIGILANCIA','SEGURIDAD PRIVADA','EXTINTOR','COMBUSTIBLE','ASEO','CONSTRUCCION','OBRA ','MANTENIMIENTO','SUMINISTRO','COMPRAVENTA','ADQUISICION','COMPRA DE','VIVERES','TIQUETE','ARRENDAMIENTO','VEHICULO','RADIOS','DOTACION','UNIFORME','PAPELERIA','IMPRESION','ALIMENTACION','MOBILIARIO','INTERVENTORIA','PAVIMENT','ACUEDUCTO','ALCANTARILLADO','MEDICAMENT','ENFERMER','HOSPITAL','SEGUROS','POLIZA','DEMOLICION'];
+const RREG={PUTUMAYO:5,NARINO:2,CAQUETA:2,CAUCA:2,AMAZONAS:2};
+const REGQ="departamento_entidad in('Putumayo','Nariño','Caquetá','Cauca','Amazonas')";
+const rExtra=()=>String(RG.extra||'').split(',').map(w=>nrm(w).replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim()).filter(w=>w.length>=4).slice(0,6);
+function rKw(x){const t=nrm((x.nombre_del_procedimiento||'')+' '+(x.descripci_n_del_procedimiento||''));let s=0;
+  for(const [k,p] of RPOS)if(t.includes(k))s+=p;
+  for(const w of rExtra())if(t.includes(w))s+=4;
+  for(const k of RNEG)if(t.includes(k))s-=4;
+  if(/TRANSPORTE|LOGISTIC|EVENTOS/.test(t))s-=2;return s}
+function rScore(x,kw){const tipo=nrm(x.tipo_de_contrato),p=Number(x.precio_base)||0;let s=kw;
+  if(/COMPRAVENTA|SUMINISTRO|OBRA/.test(tipo))s-=4;if(/PRESTACION DE SERVICIOS|CONSULTORIA/.test(tipo))s+=2;
+  if(p>500e6)s-=5;else if(p>150e6)s-=2;
+  return s+(RREG[nrm(x.departamento_entidad)]||0)}
+const lk=(ws)=>ws.map(w=>`upper(nombre_del_procedimiento) like '%${w}%' OR upper(descripci_n_del_procedimiento) like '%${w}%'`).join(' OR ');
+const SOC='https://www.datos.gov.co/resource/p6dx-8zbt.json?';
+const stamp=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
+function rQueries(){const now=new Date(),ago=new Date(now.getTime()-120*864e5);
+  const ex=rExtra().map(w=>w.replace(/'/g,''));
+  const NAT=['TURIS','TURÍS','PATRIMONI','BIOCOMERCIO','NEGOCIOS VERDES',...ex],REGW=['CULTUR','CAPACITACI','FORMACI','EMPRENDIM','COMUNITARI','INDIGEN','INDÍGEN','ARTESAN'];
+  const a=`fecha_de_recepcion_de > '${stamp(now)}' AND estado_del_procedimiento='Publicado' AND ((${lk(NAT)}) OR (${REGQ} AND (${lk(REGW)})))`;
+  const b=`fecha_de_publicacion_del > '${stamp(ago)}' AND ${REGQ} AND (${lk([...NAT,'CULTUR'])})`;
+  const q=w=>SOC+'$limit=500&$order=fecha_de_publicacion_del DESC&$where='+encodeURIComponent(w);
+  return [q(a),q(b)]}
+const rUrl=x=>{const u=x.urlproceso&&x.urlproceso.url;return /^https:\/\/community\.secop\.gov\.co\/Public\//.test(u||'')?u:''};
+const rFind=(ref,ent)=>'https://www.google.com/search?q='+encodeURIComponent(`"${ref}" ${ent} site:secop.gov.co`);
+function rMap(x){const kw=rKw(x),nm=String(x.nombre_del_procedimiento||'').trim(),dsc=String(x.descripci_n_del_procedimiento||'').trim(),tt=(nm.split(/\s+/).length<6&&dsc.length>nm.length)?dsc:nm;return {id:String(x.id_del_proceso||x.referencia_del_proceso||''),kw,t:sc(tt).slice(0,220),d:sc(x.descripci_n_del_procedimiento).slice(0,500),ent:tc(x.entidad),dep:x.departamento_entidad||'',ciu:x.ciudad_entidad||'',mod:x.modalidad_de_contratacion||'',tipo:x.tipo_de_contrato||'',precio:Number(x.precio_base)||0,cierre:String(x.fecha_de_recepcion_de||'').slice(0,10),hora:String(x.fecha_de_recepcion_de||'').slice(11,16),pub:String(x.fecha_de_publicacion_del||'').slice(0,10),ref:x.referencia_del_proceso||'',url:rUrl(x),s:rScore(x,kw)}}
+async function rFetch(u,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error('http '+r.status);const j=await r.json();if(!Array.isArray(j))throw new Error('formato');return j}finally{clearTimeout(tm)}}
+
+async function rText(u,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(u,{signal:ac.signal});if(r.status===404)return '';if(!r.ok)throw new Error('http '+r.status);return await r.text()}finally{clearTimeout(tm)}}
+const slug=s=>nrm(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:'';
+/* APC Colombia: convocatorias de cooperación internacional vigentes */
+const APC='https://portalservicios-apccolombia.gov.co/externo/Convocatoria';
+const apcLink=t=>APC+'?NOMBRE_CONVOCATORIA='+encodeURIComponent(t)+'&IS_ACTIVE=1';
+function apcParse(h){const d=new DOMParser().parseFromString(h,'text/html');
+  return [...d.querySelectorAll('.card.tarjeta-curso')].map(c=>{const f={};
+    for(const p of c.querySelectorAll('p')){const st=p.querySelector('strong');if(!st)continue;const k=nrm(st.textContent).replace(/[^A-Z ]/g,'').trim();const ta=p.querySelector('textarea');
+      const v=String(ta?ta.value||ta.textContent:p.textContent.replace(st.textContent,'')).replace(/\s+/g,' ').trim().replace(/\.+$/,'').trim();const a=p.querySelector('a[href]');f[k]={v,a:a?a.getAttribute('href'):''}}
+    const g=k=>(f[k]||{}).v||'',title=String((c.querySelector('.card-header')||{}).textContent||'').replace(/\s+/g,' ').replace(/^\s*T[íi]tulo:\s*/i,'').trim();
+    const fe=g('FECHA LIMITE INSCRIPCION').match(/(\d{4})\/(\d{2})\/(\d{2})/),mi=(c.querySelector('[id^=masInfo_]')||{}).id||'';
+    const como=(g('COMO APLICAR').match(/https:\/\/[^\s,;)]+/)||[''])[0].replace(/[.,]$/,'');
+    const ofer=okUrl((f['LINK OFERENTE']||{}).a)||(g('LINK OFERENTE').match(/https:\/\/[^\s,;)]+/)||[''])[0].replace(/[.,]$/,'');
+    return {id:'apc-'+(mi.replace('masInfo_','')||slug(title).slice(0,60)),t:tc(title).slice(0,220),mod:sc(g('MODALIDAD')),fuente:g('FUENTE').slice(0,140),cierre:fe?`${fe[1]}-${fe[2]}-${fe[3]}`:'',d:g('DESCRIPCION').slice(0,600),dir:g('DIRIGIDO A').slice(0,300),fin:g('FINANCIACION').slice(0,220),como:okUrl(como),ofer:okUrl(ofer)}}).filter(x=>x.t)}
+function apcScore(x){const t=nrm(x.t+' '+x.d+' '+x.dir);let s=0;for(const [k,p] of RPOS)if(t.includes(k))s+=p;for(const w of rExtra())if(t.includes(w))s+=4;
+  if(/AMAZON|PUTUMAYO|PAZ|RURAL|CAMPESIN|ETNIC|INDIGENA|BIODIVERSIDAD|CONSERVACION/.test(t))s+=2;
+  const pn=/PERSONAS? NATURAL|INDIVIDU|PROFESIONALES|INVESTIGADOR|CONSULTOR/.test(nrm(x.dir));return {s,pn,org:!pn&&/SIN ANIMO|ESAL|ORGANIZACION|ASOCIACION|ENTIDAD|COOPERATIVA|FUNDACION|UNIVERSIDAD|INSTITUCION/.test(nrm(x.dir))}}
+/* elempleo.com: ofertas de empleo */
+const EE='https://www.elempleo.com';
+const JKW=[['TURIS',4],['GUIA',3],['CULTUR',3],['COMUNITAR',3],['PROYECT',3],['FORMADOR',3],['CAPACITA',3],['TERRITORI',3],['SOCIAL',2],['DOCENTE',2],['INSTRUCTOR',2],['AMBIENTAL',2],['GESTOR',2],['PROMOTOR',2],['EMPRENDIM',2],['CONSULTOR',2],['DESARROLLO',1],['PROFESIONAL',1],['COORDINADOR',1]];
+function eeParse(h,base){const d=new DOMParser().parseFromString(h,'text/html');
+  return [...d.querySelectorAll('.result-item')].map(c=>{const b=c.querySelector('[data-ga4-offerdata]');if(!b)return null;let j={};try{j=JSON.parse(b.getAttribute('data-ga4-offerdata'))}catch(e){}
+    const u=b.getAttribute('data-url')||'',txt=nrm(c.textContent),t=String(j.title||'').trim(),tg=nrm(t+' '+(j.tags||'')),loc=String(j.location||'');let s=base;
+    for(const [k,p] of JKW)if(tg.includes(k))s+=p;for(const w of rExtra())if(tg.includes(w))s+=4;
+    const modal=/REMOTO|TELETRABAJO/.test(txt)?'Remoto':/HIBRIDO/.test(txt)?'Híbrido':'Presencial';
+    if(/MOCOA|SIBUNDOY|PUTUMAYO|COLON|SANTIAGO|VILLAGARZON|ORITO|PUERTO ASIS/.test(nrm(loc)))s+=3;else if(/PASTO|IPIALES|NARINO/.test(nrm(loc)))s+=1;if(modal==='Remoto')s+=3;
+    return {id:'ee-'+(j.id||slug(u)),t:sc(t).slice(0,160),emp:tc(j.company||''),loc,sal:String(j.salary||''),fecha:String((c.querySelector('.js-offer-date')||{}).textContent||'').trim(),modal,url:/^\/co\/ofertas-trabajo\/[\w-]+$/.test(u)?EE+u:'',s}}).filter(x=>x&&x.t&&x.url)}
+async function radarRun(quiet){if(rBusy||!STANDALONE)return;if(!navigator.onLine){rErr='Sin conexión a internet. El radar vuelve a buscar cuando te conectes.';if(!quiet)render();return}
+  rBusy=true;rErr='';if(!quiet)render();const fall=[];
+  const [qa,qb]=rQueries(),tema=RG.tema||'turismo';
+  const job=async()=>{const urls=[[`${EE}/co/ofertas-empleo/trabajo-${slug(tema)}`,2],[`${EE}/co/ofertas-empleo/mocoa`,-3],[`${EE}/co/ofertas-empleo/pasto`,-4]];
+    const rs=await Promise.allSettled(urls.map(([u])=>rText(u,25000)));if(rs.every(r=>r.status==='rejected'))throw new Error('ee');
+    const m=new Map();rs.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)for(const x of eeParse(r.value,urls[i][1]))if(x.s>=3&&(!m.has(x.id)||m.get(x.id).s<x.s))m.set(x.id,x)});
+    return [...m.values()].sort((a,b)=>b.s-a.s).slice(0,30)};
+  const [A,B,C,E]=await Promise.allSettled([rFetch(qa,25000),rFetch(qb,25000),rText(APC+'?IS_ACTIVE=1',30000),job()]);
+  if(A.status==='fulfilled'){const seen=new Map();for(const x of A.value.map(rMap)){if(!x.id||x.kw<3||x.s<4)continue;const k=nrm(x.t)+'|'+nrm(x.ent);const o=seen.get(k);if(!o||(!o.url&&x.url))seen.set(k,x)}
+    RG.abiertas=[...seen.values()].sort((a,b)=>b.s-a.s||(a.cierre<b.cierre?-1:1)).slice(0,40)}else fall.push('SECOP II');
+  if(B.status==='fulfilled'){const g={};for(const x of B.value.map(rMap)){if(x.kw<3)continue;const e=g[x.ent]||(g[x.ent]={ent:x.ent,dep:x.dep,ciu:x.ciu,n:0,total:0,last:'',ej:[],k:new Set()});const k=nrm(x.t);if(e.k.has(k))continue;e.k.add(k);e.n++;e.total+=x.precio;if(x.pub>e.last)e.last=x.pub;if(e.ej.length<3)e.ej.push({t:x.t,url:x.url||rFind(x.ref,x.ent)})}
+    RG.pistas=Object.values(g).map(({k,...e})=>e).sort((a,b)=>(nrm(b.dep)==='PUTUMAYO')-(nrm(a.dep)==='PUTUMAYO')||b.n-a.n).slice(0,25)}else if(!fall.includes('SECOP II'))fall.push('SECOP II');
+  if(C.status==='fulfilled'&&C.value){RG.apc=apcParse(C.value).map(x=>({...x,...apcScore(x)})).sort((a,b)=>b.s-a.s||(a.cierre<b.cierre?-1:1)).slice(0,40)}else fall.push('APC Colombia');
+  if(E.status==='fulfilled')RG.empleos=E.value;else fall.push('elempleo.com');
+  const nv=L=>(L||[]).filter(x=>!RG.visto[x.id]&&!RG.oculto[x.id]).length;
+  RG.nuevos={abiertas:nv(RG.abiertas),apc:nv(RG.apc),empleos:nv(RG.empleos)};
+  if(fall.length<4)RG.last=new Date().toISOString();rgSave();
+  if(fall.length)rErr=fall.length===4?'No se pudo consultar ninguna fuente ahora mismo. Revisa la conexión e intenta de nuevo en un rato.':`No respondió: ${fall.join(', ')}. Lo demás sí se actualizó.`;
+  const n=rNuevos();if(quiet&&n)toast(`Radar: ${n} ${n===1?'oportunidad nueva':'oportunidades nuevas'} para ti.`,{label:'Ver',fn:()=>{location.hash='#oportunidades'}});
+  rBusy=false;render()}
+function rNuevos(){const n=RG.nuevos;return n&&typeof n==='object'?(n.abiertas||0)+(n.apc||0)+(n.empleos||0):Number(n)||0}
+function rAgo(iso){if(!iso)return '';const m=Math.round((Date.now()-Date.parse(iso))/6e4);return m<2?'hace un momento':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`}
+function rRuta(x){const t=nrm(x.t+' '+(x.d||''));return /FORMULACION/.test(t)?'proyectos':/CAPACITACION|FORMACION|DIPLOMADO|TALLER/.test(t)?'formacion':/GUIANZA|RECORRIDO|OPERACION TURIS|LOGISTICA/.test(t)?'servicios':'consultoria'}
+function rInBoard(id){return Object.values(S.opps).some(o=>o.secop===id)}
+const rNew=x=>!RG.visto[x.id]||rFresh.has(x.id);
+const rBtns=(k,x,link,label)=>`<div class="row"><a class="btn mini" href="${esc(link)}" target="_blank" rel="noopener">${esc(label)}</a>${rInBoard(x.id)?'<span class="small">Ya está en tu tablero</span>':`<button class="btn mini pri" data-r2o="${k}:${esc(x.id)}">Al tablero</button>`}<button class="btn mini ghost" data-rhide="${esc(x.id)}">Descartar</button></div>`;
+const rDue=(c,hr)=>{if(!c)return '';const d=days(c);return `<span class="due ${d<=3?'hot':''}">Cierra ${esc(fd(c))}${hr?' '+esc(hr):''} · ${d===0?'hoy':'en '+d+(d===1?' día':' días')}</span>`};
+function rGuided(){const tema=RG.tema||'turismo',lugar=RG.lugar||'Putumayo',T=encodeURIComponent(tema),Q=(s)=>'https://www.google.com/search?q='+encodeURIComponent(s);
+  const G=[['elempleo.com',`${EE}/co/ofertas-empleo/trabajo-${slug(tema)}`,'La lista completa de la búsqueda'],
+    ['Computrabajo',`https://co.computrabajo.com/trabajo-de-${slug(tema)}${nrm(lugar)==='COLOMBIA'?'':'-en-'+slug(lugar)}`,'Ofertas de empleo en Colombia'],
+    ['Empleos de Google',Q(`empleo ${tema} ${lugar}`)+'&ibp=htl;jobs','Junta ofertas de varias bolsas de empleo'],
+    ['LinkedIn Empleos',`https://www.linkedin.com/jobs/search/?keywords=${T}&location=Colombia&f_TPR=r2592000`,'Publicadas en los últimos 30 días'],
+    ['ReliefWeb',`https://reliefweb.int/jobs?search=${encodeURIComponent(tema+' Colombia')}`,'Consultorías de ONG y cooperación'],
+    ['APC Colombia',APC+'?IS_ACTIVE=1','Convocatorias de cooperación vigentes'],
+    ['Convocatorias del último mes',Q(`convocatoria OR "términos de referencia" ${tema} ${lugar}`)+'&tbs=qdr:m','Google, solo páginas del último mes'],
+    ['Naciones Unidas y cooperación',Q(`consultoría ${tema} Colombia site:undp.org OR site:ungm.org OR site:fao.org OR site:wcs.org`)+'&tbs=qdr:m','PNUD, UNGM, FAO, WCS'],
+    ['MinCIT y FONTUR',Q(`convocatoria ${tema} site:mincit.gov.co OR site:fontur.com.co OR site:innpulsacolombia.com`)+'&tbs=qdr:m','Turismo y emprendimiento del Gobierno'],
+    ['SECOP II, búsqueda completa',Q(`${tema} ${lugar} site:community.secop.gov.co`)+'&tbs=qdr:m','Procesos que el radar automático no alcanza']];
+  return `<h4 class="rh4">Más bolsas y buscadores</h4><p class="small">Estas páginas no dejan que la app lea sus ofertas: cada enlace abre tu navegador con la búsqueda ya hecha para que revises las propuestas allí.</p>
+  <div class="fgrid" style="margin:10px 0"><label class="f">Tema<input id="rTema" value="${esc(tema)}" autocomplete="off"></label><label class="f">Lugar<input id="rLugar" value="${esc(lugar)}" autocomplete="off"></label></div>
+  <ul class="list rg">${G.map(([n,u,s])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b></a><span class="small">${esc(s)}</span></li>`).join('')}</ul>`}
+function rRadar(){const box=$('#rBody');if(!box)return;const N=RG.nuevos&&typeof RG.nuevos==='object'?RG.nuevos:{};
+  document.querySelectorAll('[data-rv]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.rv===rView));const n=STANDALONE?N[b.dataset.rv]||0:0;b.dataset.n=n?String(n):''});
+  $('#rGo').hidden=!STANDALONE;$('#rGo').disabled=rBusy;$('#rGo').textContent=rBusy?'Buscando…':'Buscar ahora';
+  const cnt=k=>(RG[k]||[]).filter(x=>!RG.oculto[x.id]&&(!x.cierre||days(x.cierre)>=0)).length;
+  $('#rStat').textContent=!STANDALONE?'En tu teléfono, la app instalada busca sola en SECOP II, APC Colombia y elempleo.com cada vez que la abres.':rBusy?'Consultando SECOP II, APC Colombia y elempleo.com…':RG.last?`Última búsqueda ${rAgo(RG.last)} · SECOP II ${cnt('abiertas')} · APC ${cnt('apc')} · empleos ${cnt('empleos')}`:'Toca "Buscar ahora" para la primera búsqueda.';
+  let h='';
+  if(rErr)h+=`<p class="alert">${esc(rErr)}</p>`;
+  if(!STANDALONE){h+=`<p class="muted">La búsqueda automática funciona en la app instalada en tu Android, que sí puede conectarse a SECOP II, APC Colombia y elempleo.com. Aquí, la página de claude.ai no puede consultar otros sitios.</p>`;if(rView==='empleos')h+=rGuided()}
+  else if(rView==='abiertas'){const L=(RG.abiertas||[]).filter(x=>!RG.oculto[x.id]&&days(x.cierre)>=0);
+    h+=L.length?L.map(x=>`<article class="rc"><div class="rt"><b>${esc(x.t)}</b>${rNew(x)?'<span class="chip nv">Nueva</span>':''}</div><p class="small">${esc(x.ent)} · ${esc(tc(x.ciu))}, ${esc(x.dep)}</p>
+      <div class="row rm">${rDue(x.cierre,x.hora)}${x.precio?`<span class="num">${esc(cop(x.precio))}</span>`:''}<span class="chip">${esc(x.mod)}</span>${x.precio>500e6?'<span class="fit" style="color:var(--ind)">Proceso grande: búscate un aliado</span>':`<span class="fit" style="color:${x.s>=9?'var(--ok)':'var(--soft)'}">Encaje ${x.s>=9?'alto':'medio'}</span>`}</div>
+      <details><summary class="small">Qué piden</summary><p class="small">${esc(x.d||x.t)}${x.ref?' · Referencia '+esc(x.ref):''}</p></details>
+      ${rBtns('a',x,x.url||rFind(x.ref,x.ent),x.url?'Ver en SECOP II':'Buscar el proceso')}</article>`).join(''):`<p class="empty">${RG.last?'Hoy no hay procesos abiertos en SECOP II que encajen con turismo, cultura o formación en tu región. Revisa "Quién contrata": ahí está a quién escribirle antes de que abran.':'Aún no hay resultados.'}</p>`;
+    h+=`<p class="small" style="margin-top:10px">Fuente: SECOP II en datos.gov.co, que se actualiza con unos días de retraso. Confirma siempre fechas y requisitos en el proceso.</p>`}
+  else if(rView==='apc'){const L=(RG.apc||[]).filter(x=>!RG.oculto[x.id]&&(!x.cierre||days(x.cierre)>=0));
+    h+=L.length?L.map(x=>`<article class="rc"><div class="rt"><b>${esc(x.t)}</b>${rNew(x)?'<span class="chip nv">Nueva</span>':''}</div><p class="small">${esc(x.fuente)}</p>
+      <div class="row rm">${rDue(x.cierre)}<span class="chip">${esc(x.mod)}</span>${x.s>=5?'<span class="fit" style="color:var(--ok)">Encaje alto</span>':x.s>=2?'<span class="fit" style="color:var(--soft)">Encaje medio</span>':''}${x.org?'<span class="fit" style="color:var(--ind)">Para organizaciones: preséntala con una aliada</span>':''}</div>
+      <details><summary class="small">Qué es y quién puede aplicar</summary><p class="small">${esc(x.d)}</p>${x.dir?`<p class="small"><b>Dirigida a:</b> ${esc(x.dir)}</p>`:''}${x.fin?`<p class="small"><b>Financiación:</b> ${esc(x.fin)}</p>`:''}${x.ofer&&x.ofer!==x.como?`<p class="small"><a href="${esc(x.ofer)}" target="_blank" rel="noopener">Página del oferente</a></p>`:''}</details>
+      ${rBtns('c',x,x.como||apcLink(x.t),x.como?'Cómo aplicar':'Ver en APC Colombia')}</article>`).join(''):`<p class="empty">${RG.last?'APC Colombia no tiene convocatorias vigentes en este momento.':'Aún no hay resultados.'}</p>`;
+    h+=`<p class="small" style="margin-top:10px">Fuente: portal de convocatorias de APC Colombia (<a href="${APC}?IS_ACTIVE=1" target="_blank" rel="noopener">ver todas</a>). Primero salen las que más encajan con turismo, territorio y comunidades.</p>`}
+  else if(rView==='empleos'){const L=(RG.empleos||[]).filter(x=>!RG.oculto[x.id]);
+    h+=L.length?L.map(x=>`<article class="rc"><div class="rt"><b>${esc(x.t)}</b>${rNew(x)?'<span class="chip nv">Nueva</span>':''}</div><p class="small">${esc(x.emp||'Empresa confidencial')} · ${esc(x.loc)}</p>
+      <div class="row rm">${x.sal?`<span class="num">${esc(x.sal)}</span>`:''}<span class="chip">${esc(x.modal)}</span>${x.fecha?`<span class="small">Publicada: ${esc(x.fecha.toLowerCase())}</span>`:''}</div>
+      ${rBtns('e',x,x.url,'Ver la oferta')}</article>`).join(''):`<p class="empty">${RG.last?'elempleo.com no tiene ahora ofertas que encajen con tu búsqueda. Prueba otro tema abajo.':'Aún no hay resultados.'}</p>`;
+    h+=`<p class="small" style="margin-top:10px">Fuente: elempleo.com (búsqueda "${esc(RG.tema||'turismo')}" y ofertas en Mocoa y Pasto que encajan con tu perfil).</p>`+rGuided()}
+  else{const P=RG.pistas||[];
+    h+=P.length?`<p class="muted">Entidades del sur que contrataron temas de turismo o cultura en los últimos 4 meses. Son clientes posibles: escríbeles antes de que abran su próximo proceso.</p><ul class="list rp">${P.map(e=>`<li><span><b>${esc(e.ent)}</b><br><span class="small">${esc(tc(e.ciu))}, ${esc(e.dep)} · ${e.n} ${e.n===1?'proceso':'procesos'}${e.total?' por '+esc(cop(e.total)):''} · el último ${esc(fd(e.last))}</span><br>${e.ej.map(j=>`<a class="small" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.t.slice(0,90))}</a>`).join('<br>')}</span><button class="btn mini" data-rmsg="${esc(e.ent)}">Preparar mensaje</button></li>`).join('')}</ul>`:`<p class="empty">${RG.last?'No apareció ninguna entidad con contratos de turismo o cultura en tu región en los últimos 4 meses.':'Toca "Buscar ahora" para ver quién está contratando.'}</p>`}
+  if(STANDALONE&&rView!=='pistas')h+=`<details class="small" style="margin-top:10px"><summary>Temas extra que el radar debe buscar</summary><label class="f" style="margin-top:8px">Palabras separadas por coma, por ejemplo: guion, diplomado, avistamiento<input id="rExtra" value="${esc(RG.extra||'')}" autocomplete="off"></label></details>`;
+  box.innerHTML=h;
+  if(STANDALONE&&RG[rView]&&rView!=='pistas'){let ch=false;for(const x of RG[rView])if(!RG.visto[x.id]){RG.visto[x.id]=TODAY;rFresh.add(x.id);ch=true}if(ch){if(RG.nuevos&&typeof RG.nuevos==='object')RG.nuevos[rView]=0;else RG.nuevos={};rgSave();
+    document.querySelectorAll(`[data-rv="${rView}"]`).forEach(b=>b.dataset.n='')}}
+}
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-rv]');if(v){rView=v.dataset.rv;render();return}
+  if(e.target.closest('#rGo')){blurNow();radarRun(false);return}
+  const a=e.target.closest('[data-r2o]');if(a){const [k,...rest]=a.dataset.r2o.split(':'),id=rest.join(':');const L=RG[{a:'abiertas',c:'apc',e:'empleos'}[k]]||[],x=L.find(y=>y.id===id);if(!x)return;let o;
+    if(k==='a')o={titulo:x.t.slice(0,160),entidad:x.ent,ruta:rRuta(x),etapa:'detectada',limite:x.cierre,monto:x.precio||null,link:x.url||rFind(x.ref,x.ent),notas:`SECOP II · ${x.mod} · ${x.tipo}${x.ref?' · referencia '+x.ref:''}\n${x.d}`};
+    else if(k==='c')o={titulo:x.t.slice(0,160),entidad:x.fuente+' (APC Colombia)',ruta:/BECA/.test(nrm(x.mod))?'formacion':'proyectos',etapa:'detectada',limite:x.cierre,monto:null,link:x.como||apcLink(x.t),notas:`APC Colombia · ${x.mod}\nDirigida a: ${x.dir}\nFinanciación: ${x.fin}\n${x.d}`};
+    else o={titulo:x.t,entidad:x.emp,ruta:rRuta(x),etapa:'detectada',limite:'',monto:null,link:x.url,notas:`elempleo.com · ${x.loc} · ${x.modal}${x.sal?' · '+x.sal:''}`};
+    const nid=uid('o');put('opps',nid,{...o,origen:'radar',secop:x.id,creado:TODAY,criterios:{}});toast('Agregada al tablero en "Detectada".',{label:'Deshacer',fn:()=>del('opps',nid,true)});return}
+  const hd=e.target.closest('[data-rhide]');if(hd){RG.oculto[hd.dataset.rhide]=TODAY;rgSave();render();toast('Descartada. No volverá a aparecer.');return}
+  const m=e.target.closest('[data-rmsg]');if(m){const p=(RG.pistas||[]).find(y=>y.ent===m.dataset.rmsg);if(!p)return;tipo='mensaje';location.hash='#taller';
+    setTimeout(()=>{$('#tIn').value=`Mensaje de presentación para ${p.ent} (${tc(p.ciu)}, ${p.dep}), por correo o WhatsApp.\nEn los últimos meses contrataron: ${p.ej.map(j=>j.t).join('; ')}.\nQuiero ofrecer mis servicios de consultoría turística, formación y formulación de proyectos para sus próximos procesos y pedir una reunión corta.`;rTaller()},0)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='rExtra'){RG.extra=t.value.slice(0,200);rgSave();toast('Temas guardados. Se usan en la próxima búsqueda.')}if(t.id==='rTema'||t.id==='rLugar'){RG[t.id==='rTema'?'tema':'lugar']=t.value.trim().slice(0,80);rgSave();render();if(t.id==='rTema'&&STANDALONE)toast('Tema guardado. elempleo.com lo usa en la próxima búsqueda.')}});
+function radarAuto(){if(!STANDALONE||!navigator.onLine)return;try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}const l=Date.parse(RG.last||0)||0;if(Date.now()-l>12*36e5)radarRun(true)}
+window.addEventListener('online',radarAuto);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)radarAuto()});
+setTimeout(radarAuto,1500);
+
+/* Arranque y conexión */
+window.addEventListener('hashchange',()=>{blurNow();$('#more').hidden=true;render();window.scrollTo(0,0)});
+lsLoad();render();
+const C=window.claude;
+if(C&&C.use){
+  C.use('db').then(d=>{if(!d){$('#status').textContent='Guardado solo en este navegador: inicia sesión en claude.ai para guardarlo en tu cuenta.';return}
+    db=d;for(const c of COLS)S[c]={};let got=false;const tm=setTimeout(()=>{if(!got)$('#status').textContent='La base de datos no responde; tus cambios se guardarán cuando vuelva la conexión.'},10000);
+    for(const c of COLS)db.collection(c).onSnapshot(snap=>{got=true;clearTimeout(tm);const o={};for(const x of snap.docs)o[x.id||(x.ref&&x.ref.id)]=x.data();S[c]=o;$('#status').textContent='Guardado en tu cuenta de Claude. El radar semanal agrega oportunidades nuevas al tablero.';render()},()=>{$('#status').textContent='No se pudieron leer tus datos. Recarga la página.'});
+    render()}).catch(()=>{});
+  C.use('sample').then(s=>{sampleFn=s;if(view()==='taller')rTaller()}).catch(()=>{});
+  C.use('downloads').then(d=>{dl=d}).catch(()=>{});
+  C.use('dictation').then(d=>{if(!d)return;dict=d;d.onFinal(({text})=>addText(text));d.onPartial(({text})=>{if(micTarget)live('Escuchando… '+text)});d.onState(({state})=>{if(state==='idle'&&micTarget)micEnd()});updateMics()}).catch(()=>{});
+}else{$('#status').textContent='Guardado en este dispositivo. Descarga un respaldo cada semana por si cambias de teléfono o borras los datos del navegador.'}
+}
+</script>
+</body>
+</html>

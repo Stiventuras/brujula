@@ -1,0 +1,207 @@
+{
+ "app": "brujula2027",
+ "version": 1,
+ "exportado": "2026-12-09T22:20:00",
+ "datos": {
+  "opps": {
+   "seed-wcs-gef": {
+    "titulo": "Consultorías del proyecto GEF Putumayo-Içá",
+    "entidad": "WCS Colombia",
+    "ruta": "consultoria",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://peru.wcs.org/es-es/WCS-Per%C3%BA/Oportunidades-laborales/CONSULTOR%C3%8DAS-PROYECTO-GEF-PUTUMAYO-I%C3%87A.aspx",
+    "notas": "El proyecto publica consultorías con frecuencia en su página de oportunidades (enlace) y cierra el 30 de septiembre de 2027. Al 9 de diciembre de 2026 no hay una abierta: la última cerró el 3 de noviembre. En 2025 buscó un consultor de turismo para el corredor de Orito. Revisar cada mes.",
+    "criterios": {
+     "perfil": true,
+     "seguro": false,
+     "monto": false,
+     "tiempo": false,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "seed-pnud-ungm": {
+    "titulo": "Consultorías individuales del PNUD en Putumayo",
+    "entidad": "PNUD Colombia (portal UNGM)",
+    "ruta": "proyectos",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://www.ungm.org/Public/Notice/309249",
+    "notas": "El PNUD publica en UNGM consultorías individuales en Colombia casi cada semana, con plazos cortos (7 a 15 días). En 2026 hubo una de talleres sobre igualdad de género en turismo comunitario (PCI-012-2026) y otra de fortalecimiento institucional en Putumayo (enlace). Crear cuenta en UNGM y alertas con las palabras turismo y Putumayo.",
+    "criterios": {
+     "perfil": false,
+     "seguro": false,
+     "monto": false,
+     "tiempo": false,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "seed-itp": {
+    "titulo": "Docencia por prestación de servicios en la Institución Universitaria del Putumayo",
+    "entidad": "Institución Universitaria del Putumayo (ITP)",
+    "ruta": "formacion",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://www.itp.edu.co/web2016/phocadownload/convocatorias/2026/ProgramaREMVisionAmazonia/2.%20Invitacion%20expresion%20de%20interes%20docente%20MF.pdf",
+    "notas": "En abril de 2026 invitó a profesionales a presentar expresión de interés como docentes del programa REM Visión Amazonía. Pedía 5 años de experiencia en docencia, investigación, asistencia técnica o formulación de proyectos en contextos amazónicos o rurales. Revisar la sección de convocatorias del ITP para 2027.",
+    "criterios": {
+     "perfil": true,
+     "seguro": true,
+     "monto": false,
+     "tiempo": false,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "seed-mincit": {
+    "titulo": "Convocatorias de turismo comunitario de MinCIT",
+    "entidad": "Ministerio de Comercio, Industria y Turismo",
+    "ruta": "proyectos",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://convocatoriasturismo.mincit.gov.co/convocatoria/5",
+    "notas": "Portal donde MinCIT publica convocatorias para organizaciones de base comunitaria (programa Empretur). Tu papel: acompañar como formulador a asociaciones y cabildos del Valle de Sibundoy que se postulen. Revisar si hay convocatorias nuevas en 2027.",
+    "criterios": {
+     "perfil": true,
+     "seguro": true,
+     "monto": false,
+     "tiempo": false,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "seed-sena-2028": {
+    "titulo": "Banco de Instructores SENA 2028",
+    "entidad": "SENA",
+    "ruta": "formacion",
+    "etapa": "detectada",
+    "limite": "2027-11-30",
+    "monto": null,
+    "link": "https://ape.sena.edu.co/Paginas/Inicio.aspx",
+    "notas": "La convocatoria 2027 cerró el 30 de noviembre de 2026. La fecha de 2028 es una estimación: tener la hoja de vida y los soportes listos desde septiembre de 2027.",
+    "criterios": {
+     "perfil": true,
+     "seguro": true,
+     "monto": false,
+     "tiempo": true,
+     "puertas": true
+    },
+    "origen": "manual",
+    "creado": "2026-12-09"
+   },
+   "seed-programas": {
+    "titulo": "Componente de turismo para programas de gobierno 2028–2031",
+    "entidad": "Candidatos a alcaldías y gobernación (de cualquier partido)",
+    "ruta": "consultoria",
+    "etapa": "detectada",
+    "limite": "2027-07-31",
+    "monto": null,
+    "link": "",
+    "notas": "La inscripción de candidatos va del 30 de junio al 31 de julio de 2027. Preparar en el primer semestre una propuesta corta de servicio y ofrecerla a todos los equipos por igual.",
+    "criterios": {
+     "perfil": true,
+     "seguro": true,
+     "monto": false,
+     "tiempo": true,
+     "puertas": true
+    },
+    "origen": "manual",
+    "creado": "2026-12-09"
+   },
+   "radar-20261209-1": {
+    "titulo": "Facilitador local en proyectos FONTUR de formación turística en Putumayo",
+    "entidad": "FONTUR y sus operadores (en 2025-2026, Consorcio Horizonte Turístico)",
+    "ruta": "formacion",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://convocatoriasturismo.mincit.gov.co/uploads/docCategoriaConvocatoria/1%20Lineamientos%20FNTCE%20318%202025%20(vf).pdf",
+    "notas": "El proyecto FNTCE-318-2025 llevó formación en diseño y gestión de experiencias turísticas a Putumayo, con jornadas en Sibundoy y Mocoa. Estos operadores necesitan facilitadores que conozcan el territorio: ofrecerte para los proyectos FONTUR de 2027 en cuanto se adjudiquen.",
+    "criterios": {
+     "perfil": true,
+     "seguro": true,
+     "monto": false,
+     "tiempo": true,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "radar-20261209-2": {
+    "titulo": "TDR de proyectos PDET de la ADR en Putumayo",
+    "entidad": "Agencia de Desarrollo Rural, Unidad Técnica Territorial 10",
+    "ruta": "proyectos",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://www.adr.gov.co/inicio/terminos-de-referencia/terminos-de-referencia-utt-10/",
+    "notas": "La ADR publica términos de referencia de proyectos productivos en Putumayo, como el de cacao del resguardo Yunguillo en Mocoa. La mayoría son suministros; vigilar los de asistencia técnica, formulación o fortalecimiento organizativo.",
+    "criterios": {
+     "perfil": false,
+     "seguro": false,
+     "monto": false,
+     "tiempo": false,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "radar-20261209-3": {
+    "titulo": "Consultorías del proyecto Gobernanza y Seguridad Alimentaria ZIF Putumayo (Perú-Colombia)",
+    "entidad": "Proyecto binacional con financiación del BID",
+    "ruta": "proyectos",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://ewsdata.rightsindevelopment.org/files/documents/71/IADB-RG-G1071_4WRn3Qc.pdf",
+    "notas": "Su plan 2025-2027 incluye consultorías de acompañamiento técnico y de gobernanza territorial en la zona de frontera. Encaja con formulación, pero el trabajo de campo sería en el bajo Putumayo, con alertas de orden público: evaluar con cuidado.",
+    "criterios": {
+     "perfil": true,
+     "seguro": false,
+     "monto": false,
+     "tiempo": false,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   },
+   "radar-20261209-4": {
+    "titulo": "Acompañar prestadores en la próxima edición de Turismo +PRO",
+    "entidad": "iNNpulsa Colombia",
+    "ruta": "consultoria",
+    "etapa": "detectada",
+    "limite": "",
+    "monto": null,
+    "link": "https://www.innpulsacolombia.com/wp-content/uploads/2026/05/Brochure_iNNpulsa_Mayo_25_05_2026.pdf",
+    "notas": "En 2026 el programa Turismo +PRO estuvo abierto del 11 de mayo al 12 de junio. Si se repite en 2027, puedes ofrecer a prestadores del Valle de Sibundoy ayuda para postularse y preparar sus documentos.",
+    "criterios": {
+     "perfil": true,
+     "seguro": true,
+     "monto": false,
+     "tiempo": true,
+     "puertas": true
+    },
+    "origen": "radar",
+    "creado": "2026-12-09"
+   }
+  },
+  "ingresos": {},
+  "semanas": {},
+  "hitos": {},
+  "ruta": {},
+  "config": {},
+  "notas": {},
+  "taller": {},
+  "fechas": {}
+ }
+}
