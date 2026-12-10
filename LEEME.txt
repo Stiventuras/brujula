@@ -7,7 +7,7 @@ conexión, y guarda todo en tu teléfono. No depende de tu suscripción.
 QUÉ HAY EN LA CARPETA
 - index.html .............. la aplicación
 - manifest.json, sw.js .... lo que permite instalarla y usarla sin internet
-- icon-*.png .............. el ícono que verás en el teléfono
+- icon-*.png, favicon.png, apple-touch-icon.png ... los íconos de la app y de la pestaña
 - respaldo-inicial.json ... las 10 oportunidades que ya están en tu tablero
 - LEEME.txt ............... estas instrucciones (no hace falta subirlo)
 
