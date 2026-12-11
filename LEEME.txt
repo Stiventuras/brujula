@@ -84,6 +84,32 @@ Sin Claude conectado, el botón dice "Copiar instrucción para pegar en Claude".
 Escribe tu caso, tócalo y pega el texto en un chat (también funciona en el
 plan gratuito). La instrucción ya lleva tu perfil y tus reglas.
 
+NEGOCIO (nuevo, 10 de diciembre de 2026)
+En la barra de abajo, "Negocio" reúne:
+- Cobros: cuentas de cobro y cotizaciones numeradas (CC-2027-001, COT-2027-001)
+  con tus datos, el valor en letras y tus datos de pago. "Ver e imprimir"
+  abre el documento; en el teléfono eliges "Guardar como PDF" o lo mandas
+  por WhatsApp. "Marcar pagada" lo registra solo en Ingresos.
+  En la cotización, "Calcular el precio desde tus costos" te da el precio
+  por persona con el margen que elijas; esos costos no salen en el documento.
+- Tours: fecha, hora, personas, valor, anticipo y saldo. Botones para
+  confirmar por WhatsApp, agendar en Google Calendar, cotizar y "Cobrar y
+  cerrar", que pasa el pago a Ingresos.
+- Contactos: entidades, aliados, clientes y proveedores con WhatsApp,
+  llamada y correo. Se conectan a oportunidades, cobros y tours.
+- Mis datos: nombre, documento, ciudad, teléfono, datos de pago y la nota al
+  pie de las cuentas de cobro (revísala con tu contador).
+Además:
+- Taller: "Plantillas listas, sin IA ni internet" para WhatsApp a clientes,
+  presentación a alcaldías, convocatorias, seguimiento, cotización de tour
+  y recordatorio de pago.
+- "Buscar" (en Más) busca en toda la app.
+- Ingresos > "Resumen del mes" para guardar en PDF.
+- "Agendar" manda a Google Calendar los cierres de convocatorias, eventos
+  de turismo, oportunidades y tours, para que el teléfono te avise.
+- "Compartir respaldo" envía el respaldo directo a Drive o WhatsApp.
+- Ingresos se movió a "Más" en la barra de abajo.
+
 RADAR EN VIVO (nuevo, diciembre de 2026)
 La app instalada se conecta sola a internet y busca oportunidades por ti.
 - Cada vez que la abres con internet (máximo una vez cada 12 horas) consulta
